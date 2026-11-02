@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cahier des Charges - Offre OMADA Vente Indirecte | Stelogy - Mohamed RAGUED</title>
+  <meta name="description" content="Cahier des Charges fonctionnel, technique et organisationnel de l'offre de gestion centralisée TP-Link OMADA pour la Vente Indirecte Stelogy.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' r='48' cy='50' fill='%230B132B'/><text x='50' y='64' font-size='42' font-family='sans-serif' font-weight='bold' fill='%23FFD700' text-anchor='middle'>S+</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'night': '#070b19',
+            'slate-850': '#0d1527',
+            'stelogy-yellow': '#f59e0b',
+            'stelogy-blue': '#0284c7',
+            'stelogy-navy': '#0b132b',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            outfit: ['"Outfit"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-night text-slate-100 antialiased selection:bg-stelogy-yellow selection:text-night">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 py-3 bg-night/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+      <a href="index.html#projets" class="inline-flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-stelogy-yellow transition-colors">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Retour au Portfolio</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="lld-omada.html" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-stelogy-yellow text-[11px] font-mono font-bold text-slate-200 hover:text-white inline-flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-book text-stelogy-yellow"></i>
+          <span>Consulter le LLD</span>
+        </a>
+        <a href="supports-omada.html" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-stelogy-yellow text-[11px] font-mono font-bold text-orange-400 hover:text-white inline-flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-file-powerpoint text-orange-400"></i>
+          <span>2 Supports PPTX</span>
+        </a>
+        <button onclick="window.print()" class="btn-outline-slate text-xs font-bold py-1.5 px-3 rounded-lg inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-print"></i>
+          <span>Imprimer</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Document Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+
+    <!-- Document Header Card -->
+    <div class="glass-card rounded-2xl p-6 sm:p-10 border border-slate-800 mb-10 relative overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono uppercase text-stelogy-yellow font-bold tracking-wider px-2 py-0.5 rounded bg-stelogy-yellow/15 border border-stelogy-yellow/30">
+              DOCUMENT CADRE • CAHIER DES CHARGES (CdC)
+            </span>
+            <span class="text-xs font-mono text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/15">
+              Validé
+            </span>
+          </div>
+          <h1 class="font-outfit font-black text-2xl sm:text-4xl text-white mt-1">
+            Cahier des Charges – Offre OMADA
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2">
+            Gestion centralisée multi-tenant de routeurs TP-Link pour les partenaires de la <strong class="text-white">Vente Indirecte Stelogy</strong> et leurs clients entreprises.
+          </p>
+        </div>
+        <img src="logo-stelogy-blanc.svg" alt="Logo Stelogy" class="h-10 w-auto self-start sm:self-center">
+      </div>
+
+      <!-- Quick Nav Links inside the document -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+        <a href="#section-1" class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-stelogy-yellow/60 text-xs text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <span class="font-mono text-stelogy-yellow font-bold">01.</span> Introduction & Objectifs
+        </a>
+        <a href="#section-3" class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-stelogy-yellow/60 text-xs text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <span class="font-mono text-stelogy-yellow font-bold">02.</span> Spécifications Techniques
+        </a>
+        <a href="#section-4" class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-stelogy-yellow/60 text-xs text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <span class="font-mono text-stelogy-yellow font-bold">03.</span> Modèle Commercial & RH
+        </a>
+        <a href="#section-6" class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-stelogy-yellow/60 text-xs text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <span class="font-mono text-stelogy-yellow font-bold">04.</span> Plan de Déploiement
+        </a>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <article class="space-y-10">
+
+      <!-- SECTION 1 & 2 : Introduction et Objectifs -->
+      <section id="section-1" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-stelogy-yellow/20 text-stelogy-yellow flex items-center justify-center font-mono font-bold text-sm">
+            1
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Introduction</h2>
+        </div>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          L’objectif de ce document est de définir les <strong>besoins fonctionnels, techniques et organisationnels</strong> d’une offre de gestion centralisée de routeurs TP-Link via la plateforme <strong>OMADA</strong>, destinée aux partenaires de la Vente Indirecte et à leurs clients entreprises.
+        </p>
+        <div class="mt-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-start gap-3">
+          <i class="fa-solid fa-link text-stelogy-yellow mt-1"></i>
+          <p class="text-xs text-slate-300">
+            Le présent cahier des charges s’appuie sur le <strong>dossier de conception détaillée de déploiement OMADA (LLD - Low Level Design)</strong> rédigé par Peter Aubrie et Mohamed Ragued.
+            <a href="lld-omada.html" class="text-stelogy-yellow hover:underline ml-1 font-bold">Consulter le dossier LLD &rarr;</a>
+          </p>
+        </div>
+
+        <!-- Section 2: Objectifs de l'offre -->
+        <div class="mt-8 pt-6 border-t border-slate-800/80">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-stelogy-yellow/20 text-stelogy-yellow flex items-center justify-center font-mono font-bold text-sm">
+              2
+            </div>
+            <h2 class="font-outfit font-bold text-xl text-white">Objectifs de l’offre OMADA</h2>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+              <i class="fa-solid fa-sitemap text-emerald-400 mt-1"></i>
+              <div>
+                <h4 class="font-bold text-white text-xs uppercase tracking-wide">Multi-Tenant Dédié</h4>
+                <p class="text-xs text-slate-300 mt-1">Permettre à chaque partenaire revendeur de gérer ses sites clients dans un tenant cloisonné et sécurisé de la plateforme OMADA Cloud.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+              <i class="fa-solid fa-desktop text-blue-400 mt-1"></i>
+              <div>
+                <h4 class="font-bold text-white text-xs uppercase tracking-wide">Interface Unifiée</h4>
+                <p class="text-xs text-slate-300 mt-1">Fournir une console centralisée pour l’administration, la supervision en temps réel et le MCO des équipements déployés.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+              <i class="fa-solid fa-network-wired text-stelogy-yellow mt-1"></i>
+              <div>
+                <h4 class="font-bold text-white text-xs uppercase tracking-wide">Connectivité Redondante</h4>
+                <p class="text-xs text-slate-300 mt-1">Proposer une connectivité résiliente associant un accès FTTX principal et un ou deux accès de secours 4G LTE selon la commande.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+              <i class="fa-solid fa-gears text-purple-400 mt-1"></i>
+              <div>
+                <h4 class="font-bold text-white text-xs uppercase tracking-wide">Industrialisation & Modèles</h4>
+                <p class="text-xs text-slate-300 mt-1">Industrialiser la configuration des routeurs à partir de modèles adaptés aux opérateurs et des dossiers de collecte par site.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+              <i class="fa-solid fa-shield-halved text-cyan-400 mt-1"></i>
+              <div>
+                <h4 class="font-bold text-white text-xs uppercase tracking-wide">Réduction des Erreurs</h4>
+                <p class="text-xs text-slate-300 mt-1">Garantir un processus reproductible et fiabilisé : planification, collecte, configuration en atelier et validation sur banc d'essai.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+              <i class="fa-solid fa-sliders text-amber-400 mt-1"></i>
+              <div>
+                <h4 class="font-bold text-white text-xs uppercase tracking-wide">Options LAN & NAT Flexibles</h4>
+                <p class="text-xs text-slate-300 mt-1">Permettre l’ajout d’options LAN (VLANs, DHCP) et de règles NAT/port forwarding selon les besoins validés du client final.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 : Spécifications Techniques -->
+      <section id="section-3" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-stelogy-yellow/20 text-stelogy-yellow flex items-center justify-center font-mono font-bold text-sm">
+            3
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Spécifications Techniques</h2>
+        </div>
+
+        <div class="space-y-6">
+          <!-- 3.1 Infrastructure -->
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h3 class="font-outfit font-bold text-base text-stelogy-yellow flex items-center gap-2">
+              <i class="fa-solid fa-server"></i>
+              <span>3.1 Infrastructure</span>
+            </h3>
+            <ul class="list-disc pl-5 mt-3 space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <li><strong>Architecture Cloud Centralisée :</strong> La solution doit s’appuyer sur la plateforme centralisée OMADA et organiser les équipements dans un tenant dédié à chaque partenaire revendeur.</li>
+              <li><strong>Isolation Multi-Tenant :</strong> Chaque site client doit être rattaché au tenant de son partenaire, afin de garantir une séparation stricte des périmètres d’administration.</li>
+              <li><strong>Double Connectivité Minimale :</strong> La configuration de base d’un site doit prévoir au minimum une liaison FTTX et une liaison LTE. Une variante avec deux liaisons LTE en complément de la FTTX doit pouvoir être proposée pour les sites critiques.</li>
+              <li><strong>Continuité & Basculement :</strong> Le routeur doit permettre la continuité de service grâce au mécanisme de basculement transparent (failover) entre les accès configurés. Le délai de basculement et les engagements de disponibilité restent à définir contractuellement.</li>
+              <li><strong>Routeur de Référence :</strong> Le modèle de référence retenu dans le LLD est le <strong>TP-Link ER706W-4G</strong> (prise en charge 4G+ Cat 6, Wi-Fi 6 AX3000, ports Gigabit Ethernet). Le modèle exact sera confirmé pour chaque déclinaison de l’offre.</li>
+              <li><strong>Paramétrage WAN & LAN :</strong> Les paramètres WAN sont établis à partir des données opérateur et des fiches de collecte validées. L’adressage LAN, les VLANs et le plan DHCP doivent être confirmés avant déploiement sans écrasement par les réglages usine par défaut.</li>
+            </ul>
+          </div>
+
+          <!-- 3.2 Accès au service -->
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h3 class="font-outfit font-bold text-base text-stelogy-yellow flex items-center gap-2">
+              <i class="fa-solid fa-lock"></i>
+              <span>3.2 Accès au service & Sécurité</span>
+            </h3>
+            <ul class="list-disc pl-5 mt-3 space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <li>L’accès à la plateforme de gestion est réalisé au moyen d’un <strong>accès public sécurisé (HTTPS / TLS)</strong> réservé aux utilisateurs autorisés avec contrôle d'accès strict.</li>
+              <li>Les droits d’administration (RBAC) doivent respecter scrupuleusement le périmètre du partenaire revendeur et de ses sites clients (rôles MSP Admin vs Customer Administrator).</li>
+              <li><strong>Sécurité des secrets techniques :</strong> Les identifiants des équipements et les secrets d’authentification doivent être transmis et conservés par un circuit sécurisé. Ils ne doivent en aucun cas être inscrits dans les documents de déploiement diffusés au client final.</li>
+              <li>Les routeurs doivent être injectés avec un modèle de référence certifié correspondant à l’opérateur d'infrastructure (Orange, SFR, Bouygues) et à la configuration souscrite.</li>
+            </ul>
+          </div>
+
+          <!-- 3.3 Continuité de service -->
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h3 class="font-outfit font-bold text-base text-stelogy-yellow flex items-center gap-2">
+              <i class="fa-solid fa-tower-broadcast"></i>
+              <span>3.3 Continuité de service (Failover LTE)</span>
+            </h3>
+            <ul class="list-disc pl-5 mt-3 space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <li>La solution doit activer immédiatement l’accès LTE de secours lorsque l’accès FTTX principal devient indisponible, selon les mécanismes de basculement supportés par le routeur ER706W-4G.</li>
+              <li>La variante à <strong>double liaison LTE</strong> doit être proposée pour les environnements isolés ou sans accès filaire fixe éligible.</li>
+              <li>Les performances attendues, le délai maximal de basculement, les seuils de disponibilité et les conditions de retour arrière (failback) sont cadrés contractuellement avant la commercialisation.</li>
+            </ul>
+          </div>
+
+          <!-- 3.4 Services Complémentaires -->
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h3 class="font-outfit font-bold text-base text-stelogy-yellow flex items-center gap-2">
+              <i class="fa-solid fa-shield-virus"></i>
+              <span>3.4 Services Complémentaires & Recette</span>
+            </h3>
+            <ul class="list-disc pl-5 mt-3 space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <li><strong>Fonctions V1 :</strong> La première version de l’offre couvre l'ensemble des règles de pare-feu et de translation d'adresses (NAT) documentées dans le LLD.</li>
+              <li><strong>Adaptabilité LAN :</strong> Adaptation personnalisée des ports physiques, sous-réseaux et VLANs étanches lors de la validation du dossier de collecte.</li>
+              <li><strong>Redirection de Ports (Port Forwarding) :</strong> Activée uniquement sur demande explicite, documentée et validée, avec restriction des adresses IP sources autorisées lorsque le besoin le permet.</li>
+              <li><strong>Critères de Recette Technique :</strong> La validation avant livraison vérifie : l’accès OMADA sécurisé, le rattachement au tenant partenaire exact, l'intégrité des paramètres WAN/LAN, le déclenchement des règles NAT prévues et le basculement transparent sur le lien 4G LTE.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 : Modèle Commercial -->
+      <section id="section-4" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-stelogy-yellow/20 text-stelogy-yellow flex items-center justify-center font-mono font-bold text-sm">
+            4
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Modèle Commercial</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div class="flex items-center gap-2 text-emerald-400 text-sm font-bold mb-2">
+              <i class="fa-solid fa-users"></i>
+              <span>4.1 Segmentation Client</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              L’offre est distribuée par le réseau de partenaires de la Vente Indirecte Stelogy à destination de leurs clients PME et ETI. Les clients souscrivent à un pack <strong>FTTX + 1 secours LTE</strong> ou <strong>FTTX + 2 accès LTE</strong> selon leur sensibilité à la coupure.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div class="flex items-center gap-2 text-stelogy-yellow text-sm font-bold mb-2">
+              <i class="fa-solid fa-tags"></i>
+              <span>4.2 Tarification</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Tarifs, frais de mise en service (FMS), forfaits mensuels et options d'assistance définis par l’équipe commerciale avant lancement. Le modèle prend en compte le matériel routeur, les forfaits data 4G multi-opérateurs et les niveaux de support.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div class="flex items-center gap-2 text-cyan-400 text-sm font-bold mb-2">
+              <i class="fa-solid fa-handshake"></i>
+              <span>4.3 Canal de Distribution</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Circuit de Vente Indirecte : le partenaire commercialise la solution, recueille le dossier de collecte technique auprès de son client, et valide les choix d'adressage avant le déclenchement de la production technique par Stelogy.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 : Ressources Humaines Nécessaires -->
+      <section id="section-5" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-stelogy-yellow/20 text-stelogy-yellow flex items-center justify-center font-mono font-bold text-sm">
+            5
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Ressources Humaines Nécessaires</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Équipe Technique -->
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-blue-400 font-bold text-sm mb-3">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>5.1 Équipe Technique</span>
+              </div>
+              <ul class="space-y-2 text-xs text-slate-300">
+                <li><strong class="text-white">Équipe d’Ingénierie :</strong> Conception de la solution globale, rédaction du LLD, création et maintien à jour des templates de configuration de référence.</li>
+                <li><strong class="text-white">Techniciens de Production (Mohamed RAGUED) :</strong> Préparation en atelier, paramétrage usine, injection des firmwares, rattachement au tenant OMADA et tests de recette.</li>
+                <li><strong class="text-white">Responsable de Service :</strong> Contrôle qualité des livrables et coordination opérationnelle N2/N3.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Équipe Commerciale -->
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-stelogy-yellow font-bold text-sm mb-3">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>5.2 Équipe Commerciale</span>
+              </div>
+              <ul class="space-y-2 text-xs text-slate-300">
+                <li><strong class="text-white">Équipe Commerciale Vente Indirecte :</strong> Définition du catalogue d'offres, tarification des packs d'accès et promotion auprès des revendeurs.</li>
+                <li><strong class="text-white">Partenaire Revendeur :</strong> Prospection, qualification du besoin client final, collecte des spécifications techniques du site et validation formelle des paramètres.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Équipe Opérationnelle -->
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm mb-3">
+                <i class="fa-solid fa-list-check"></i>
+                <span>5.3 Équipe Opérationnelle</span>
+              </div>
+              <ul class="space-y-2 text-xs text-slate-300">
+                <li><strong class="text-white">Chef de Projet Déploiement :</strong> Planification des expéditions et interventions, suivi de la chaîne logistique et synchronisation avec les partenaires.</li>
+                <li><strong class="text-white">Technicien Vente Indirecte :</strong> Migration et validation finale du site sur le tenant MSP, assistance au raccordement et archivage du PV de recette.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6 : Plan de Mise en Œuvre -->
+      <section id="section-6" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-stelogy-yellow/20 text-stelogy-yellow flex items-center justify-center font-mono font-bold text-sm">
+            6
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Plan de Mise en Œuvre & Phases du Projet</h2>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-300 mb-6">
+          Le processus standardisé de mise en œuvre de l'offre OMADA s'articule autour de 6 étapes séquentielles et auditables :
+        </p>
+
+        <!-- Timeline Steps -->
+        <div class="space-y-4">
+          
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-stelogy-yellow/20 text-stelogy-yellow font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+            <div>
+              <h4 class="font-bold text-white text-sm">Phase 1 : Planification</h4>
+              <p class="text-xs text-slate-300 mt-1">Prise en compte de la commande partenaire, identification des acteurs clés, ordonnancement des tâches et réservation du matériel en stock.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-stelogy-yellow/20 text-stelogy-yellow font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+            <div>
+              <h4 class="font-bold text-white text-sm">Phase 2 : Collecte des Données</h4>
+              <p class="text-xs text-slate-300 mt-1">Récupération et validation du formulaire de collecte : paramètres WAN opérateur (IP fixe / DHCP / PPPoE), plan d'adressage LAN, sous-réseaux VLANs, baux DHCP et règles de translation NAT / redirection de ports.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-stelogy-yellow/20 text-stelogy-yellow font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+            <div>
+              <h4 class="font-bold text-white text-sm">Phase 3 : Configuration en Atelier</h4>
+              <p class="text-xs text-slate-300 mt-1">Sélection du template certifié opérateur sur le routeur ER706W-4G, mise à niveau vers le firmware de référence et injection des paramètres personnalisés du site.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-stelogy-yellow/20 text-stelogy-yellow font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
+            <div>
+              <h4 class="font-bold text-white text-sm">Phase 4 : Rattachement au Tenant Partenaire</h4>
+              <p class="text-xs text-slate-300 mt-1">Appairage sécurisé (Cloud Adoption) du routeur et association du site client dans le tenant OMADA MSP dédié du partenaire revendeur.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-stelogy-yellow/20 text-stelogy-yellow font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">5</span>
+            <div>
+              <h4 class="font-bold text-white text-sm">Phase 5 : Vérification & Tests de Recette</h4>
+              <p class="text-xs text-slate-300 mt-1">Contrôle de connectivité FTTX et LTE, simulation de coupure de lien principal pour tester le failover automatique, vérification des règles de sécurité et conformité des débits.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-stelogy-yellow/20 text-stelogy-yellow font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">6</span>
+            <div>
+              <h4 class="font-bold text-white text-sm">Phase 6 : Mise en Service & Clôture</h4>
+              <p class="text-xs text-slate-300 mt-1">Notification formelle de fin de déploiement transmise au partenaire, remise des accès plateforme et archivage du dossier technique de recette selon les normes Stelogy.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 7 : Conclusion -->
+      <section id="section-7" class="glass-card rounded-2xl p-6 sm:p-8 border border-stelogy-yellow/40 bg-gradient-to-b from-slate-900 to-slate-950">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-stelogy-yellow/20 text-stelogy-yellow flex items-center justify-center font-mono font-bold text-sm">
+            7
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Conclusion</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Ce cahier des charges définit le besoin d’une <strong>offre OMADA centralisée pour la Vente Indirecte</strong>, avec un tenant par partenaire, des routeurs configurés à partir de données validées et une connectivité FTTX/LTE redondante. La définition des niveaux de service, des tarifs et des délais reste nécessaire avant toute commercialisation. Le respect du processus de collecte, de configuration et de recette doit assurer des <strong>déploiements homogènes, sécurisés et adaptés aux besoins des clients</strong>.
+        </p>
+
+        <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="text-xs font-mono text-slate-400">Document associé au dossier technique de conception détaillée (LLD)</span>
+          </div>
+          <div class="flex gap-2">
+            <a href="lld-omada.html" class="btn-primary-yellow py-2 px-4 text-xs font-bold uppercase tracking-wider rounded-lg flex items-center gap-2">
+              <i class="fa-solid fa-book-open"></i>
+              <span>Ouvrir le LLD associé</span>
+            </a>
+            <a href="index.html#projets" class="py-2 px-4 text-xs font-bold text-slate-300 hover:text-white bg-slate-900 border border-slate-700 rounded-lg flex items-center gap-2">
+              <span>Retour Portfolio</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="mt-16 py-6 border-t border-slate-800/80 text-center text-xs text-slate-500 font-mono">
+    Portfolio BTS SIO SISR • Mohamed RAGUED • Stelogy Vente Indirecte • Document Cadre Cahier des Charges
+  </footer>
+
+</body>
+</html>

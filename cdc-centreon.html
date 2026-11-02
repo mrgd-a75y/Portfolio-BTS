@@ -1,0 +1,508 @@
+﻿<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cahier des Charges - Projet Centreon 2 | Stelogy - Mohamed RAGUED</title>
+  <meta name="description" content="Cahier des Charges - Projet Centreon 2 : Supervision des liens Internet, rapprochement base Claris, segmentation VI/VD et alertes proactives. Rédigé par Mohamed RAGUED.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' r='48' cy='50' fill='%230B132B'/><text x='50' y='64' font-size='42' font-family='sans-serif' font-weight='bold' fill='%23FFD700' text-anchor='middle'>S+</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'night': '#070b19',
+            'slate-850': '#0d1527',
+            'stelogy-yellow': '#f59e0b',
+            'stelogy-blue': '#0284c7',
+            'stelogy-navy': '#0b132b',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            outfit: ['"Outfit"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-night text-slate-100 antialiased selection:bg-stelogy-yellow selection:text-night">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 py-3 bg-night/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+      <a href="index.html#projets" class="inline-flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-stelogy-yellow transition-colors">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Retour au Portfolio</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="procedure-centreon.html" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-emerald-500 text-[11px] font-mono font-bold text-emerald-400 hover:text-white inline-flex items-center gap-1.5 transition-all" title="Consulter la procédure d'ajout d'équipement Centreon NG">
+          <i class="fa-solid fa-book-open text-emerald-400"></i>
+          <span>Mode Opératoire</span>
+        </a>
+        <a href="Ajout_equipement_Centreon_NG_Document_Exploitation.pdf" download class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-emerald-500 text-[11px] font-mono font-bold text-slate-300 hover:text-white items-center gap-1.5 transition-all" title="Télécharger le document d'exploitation original PDF (5.5 Mo)">
+          <i class="fa-solid fa-file-pdf text-red-400"></i>
+          <span>PDF (5.5 Mo)</span>
+        </a>
+        <a href="Cahier_des_Charges_Projet_Centreon_2.docx" download class="btn-primary-yellow text-xs font-bold py-1.5 px-3 rounded-lg inline-flex items-center gap-1.5 shadow" title="Télécharger le Cahier des Charges Word">
+          <i class="fa-solid fa-file-word"></i>
+          <span>Télécharger CdC (.docx)</span>
+        </a>
+        <button onclick="window.print()" class="btn-outline-slate text-xs font-bold py-1.5 px-3 rounded-lg inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-print"></i>
+          <span>Imprimer</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Document Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+
+    <!-- Document Header Card -->
+    <div class="glass-card rounded-2xl p-6 sm:p-10 border border-slate-800 mb-10 relative overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono uppercase text-cyan-400 font-bold tracking-wider px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30">
+              DOCUMENT CADRE • CAHIER DES CHARGES (CdC)
+            </span>
+            <span class="text-xs font-mono text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/15">
+              Validé
+            </span>
+          </div>
+          <h1 class="font-outfit font-black text-2xl sm:text-4xl text-white mt-1">
+            Cahier des Charges – Projet Centreon 2
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2">
+            Supervision proactive des liens Internet, rapprochement base Claris, segmentation VI/VD et alertes e-mail d'indisponibilité.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
+            <div><i class="fa-solid fa-user-pen text-stelogy-yellow mr-1.5"></i><strong>Rédigé par :</strong> Mohamed RAGUED</div>
+            <div><i class="fa-solid fa-user-group text-cyan-400 mr-1.5"></i><strong>Collaboration :</strong> Christophe LERICHE</div>
+            <div><i class="fa-solid fa-building text-slate-400 mr-1.5"></i>Stelogy Vente Indirecte & Vente Directe</div>
+          </div>
+        </div>
+        <img src="logo-stelogy-blanc.svg" alt="Logo Stelogy" class="h-10 w-auto self-start sm:self-center">
+      </div>
+
+      <!-- Quick Nav Links inside the document -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+        <a href="#section-1" class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-cyan-500/60 text-xs text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <span class="font-mono text-cyan-400 font-bold">01.</span> Introduction & Contexte
+        </a>
+        <a href="#section-2" class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-cyan-500/60 text-xs text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <span class="font-mono text-cyan-400 font-bold">02.</span> Objectifs du Projet
+        </a>
+        <a href="#section-3" class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-cyan-500/60 text-xs text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <span class="font-mono text-cyan-400 font-bold">03.</span> Spécifications Techniques
+        </a>
+        <a href="#section-6" class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-cyan-500/60 text-xs text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <span class="font-mono text-cyan-400 font-bold">04.</span> Plan en 8 Phases
+        </a>
+      </div>
+
+      <!-- Banner Document d'Exploitation -->
+      <div class="mt-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-file-pdf text-red-400 text-2xl"></i>
+          <div>
+            <h4 class="font-bold text-white text-xs sm:text-sm">Document d'Exploitation Associé : Ajout équipement Centreon NG</h4>
+            <p class="text-[11px] text-slate-300">Procédure opérationnelle co-rédigée par J. MAILLARD & Mohamed RAGUED (11 pages, 30/12/2025)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="procedure-centreon.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-emerald-400 text-xs font-bold transition-all">
+            <i class="fa-solid fa-book-open mr-1"></i> Mode Opératoire
+          </a>
+          <a href="Ajout_equipement_Centreon_NG_Document_Exploitation.pdf" download class="btn-primary-yellow px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 shadow-sm">
+            <i class="fa-solid fa-download mr-1"></i> PDF (5.5 Mo)
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <article class="space-y-10">
+
+      <!-- SECTION 1 : Introduction -->
+      <section id="section-1" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+            1
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Introduction</h2>
+        </div>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          L’objectif de ce document est de définir les besoins liés à la mise en place de <strong>Centreon 2</strong> pour la supervision des liens Internet.
+        </p>
+        
+        <div class="mt-4 p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 flex items-start gap-3">
+          <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-1"></i>
+          <div class="text-xs text-slate-300 leading-relaxed">
+            <strong class="text-white block mb-1">Constat sur l'ancienne plateforme Centreon 1 :</strong>
+            Centreon 1 contenait un volume important d’entrées, dont certaines anciennes ou non fonctionnelles, et les périmètres <strong>Vente Indirecte (VI)</strong> et <strong>Vente Directe (VD)</strong> n’étaient pas toujours clairement séparés. Le projet consiste à exporter les liens, les rapprocher de la base Claris pour confirmer leur catégorie, puis constituer un inventaire fiable dans Centreon 2 et mettre en place des alertes e-mail en cas de lien Internet indisponible.
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 : Objectifs du projet Centreon 2 -->
+      <section id="section-2" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+            2
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Objectifs du projet Centreon 2</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+            <i class="fa-solid fa-database text-cyan-400 mt-1"></i>
+            <div>
+              <h4 class="font-bold text-white text-xs uppercase tracking-wide">Inventaire Contrôlé Claris</h4>
+              <p class="text-xs text-slate-300 mt-1">Disposer d’un inventaire de supervision à jour, contrôlé et validé à partir des données de la base Claris.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+            <i class="fa-solid fa-arrows-split-up-and-left text-emerald-400 mt-1"></i>
+            <div>
+              <h4 class="font-bold text-white text-xs uppercase tracking-wide">Séparation Stricte VI / VD</h4>
+              <p class="text-xs text-slate-300 mt-1">Distinguer clairement et étanchéifier les liens relevant de la Vente Indirecte (VI) et de la Vente Directe (VD).</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+            <i class="fa-solid fa-broom text-stelogy-yellow mt-1"></i>
+            <div>
+              <h4 class="font-bold text-white text-xs uppercase tracking-wide">Élimination des Erreurs & Doublons</h4>
+              <p class="text-xs text-slate-300 mt-1">Réduire les erreurs causées par les doublons, les liens obsolètes ou les informations de rattachement inexactes héritées de Centreon 1.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+            <i class="fa-solid fa-server text-purple-400 mt-1"></i>
+            <div>
+              <h4 class="font-bold text-white text-xs uppercase tracking-wide">Intégration Tous Types de Liens</h4>
+              <p class="text-xs text-slate-300 mt-1">Créer dans Centreon 2 les entrées correspondant aux liens Internet validés, qu’un routeur soit actif ou non.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+            <i class="fa-solid fa-vial-circle-check text-blue-400 mt-1"></i>
+            <div>
+              <h4 class="font-bold text-white text-xs uppercase tracking-wide">Tests Techniques Multi-Niveaux</h4>
+              <p class="text-xs text-slate-300 mt-1">Vérifier le fonctionnement des liens au moyen de tests adaptés : ping, accès au routeur lorsqu’il est disponible et état du lien RADIUS.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+            <i class="fa-solid fa-bell text-red-400 mt-1"></i>
+            <div>
+              <h4 class="font-bold text-white text-xs uppercase tracking-wide">Alerting Proactif Avant Appel Client</h4>
+              <p class="text-xs text-slate-300 mt-1">Recevoir un e-mail dès qu’un lien est indisponible afin d'intervenir proactivement avant toute réclamation du revendeur.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-xs text-slate-400">
+          <i class="fa-solid fa-wrench text-cyan-400 mr-2"></i><strong>Maintenabilité :</strong> Conserver une organisation lisible, normalisée et exploitable pour faciliter la maintenance future et l'évolutivité de la supervision.
+        </div>
+      </section>
+
+      <!-- SECTION 3 : Spécifications Techniques -->
+      <section id="section-3" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+            3
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Spécifications Techniques</h2>
+        </div>
+
+        <div class="space-y-6">
+          
+          <!-- 3.1 Inventaire et classification des liens -->
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h3 class="font-outfit font-bold text-base text-cyan-400 flex items-center gap-2">
+              <i class="fa-solid fa-table-list"></i>
+              <span>3.1 Inventaire et classification des liens</span>
+            </h3>
+            <ul class="list-disc pl-5 mt-3 space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <li><strong>Export initial :</strong> Les liens présents dans Centreon 1 doivent être exportés avant leur qualification et leur reprise dans Centreon 2.</li>
+              <li><strong>Rapprochement Claris :</strong> Pour chaque lien, la base de données Claris doit être consultée afin de confirmer formellement s’il relève de la <strong>Vente Indirecte (VI)</strong> ou de la <strong>Vente Directe (VD)</strong>.</li>
+              <li><strong>Dossier d'inventaire de reprise :</strong> L’inventaire doit consigner : les liens Internet, leur catégorie VI/VD, leur état connu et la présence ou non d’un routeur d'accès actif.</li>
+              <li><strong>Nettoyage et traçabilité :</strong> Les entrées anciennes, en doublon ou signalées comme non fonctionnelles doivent être examinées. Leur création, mise à jour ou archivage doit être décidée et tracée afin d’éviter de reproduire les incohérences historiques.</li>
+              <li><strong>Rattachement univoque :</strong> Chaque lien repris doit être rattaché à une seule catégorie de vente et au bon client ou revendeur partenaire.</li>
+            </ul>
+          </div>
+
+          <!-- 3.2 Mise en place de Centreon 2 -->
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h3 class="font-outfit font-bold text-base text-cyan-400 flex items-center gap-2">
+              <i class="fa-solid fa-network-wired"></i>
+              <span>3.2 Architecture & Mise en place de Centreon 2</span>
+            </h3>
+            <ul class="list-disc pl-5 mt-3 space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <li>Centreon 2 accueille l'ensemble des liens Internet validés, qu’ils disposent ou non d’un routeur actif sur site.</li>
+              <li><strong>Convention de nommage normalisée :</strong> Les hôtes et services doivent être nommés et organisés selon une nomenclature stricte permettant d'identifier immédiatement le lien, le client final et son périmètre (VI ou VD).</li>
+              <li><strong>Cloisonnement des vues et des groupes :</strong> Les ressources VI et VD doivent être organisées en groupes d'hôtes distincts pour éviter tout mélange dans les dashboards utilisés par les techniciens.</li>
+              <li><strong>Rapprochement d'identifiants :</strong> Utilisation d'un identifiant ou référence commune entre Centreon 1, Claris et Centreon 2 pour assurer la cohérence et l'auditabilité.</li>
+              <li><strong>Gestion des droits (ACL) :</strong> Limiter chaque profil d'utilisateur aux seules ressources qui lui sont attribuées au moyen des listes de contrôle d'accès appropriées.</li>
+            </ul>
+          </div>
+
+          <!-- 3.3 Contrôles et tests techniques -->
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h3 class="font-outfit font-bold text-base text-cyan-400 flex items-center gap-2">
+              <i class="fa-solid fa-vial"></i>
+              <span>3.3 Contrôles et tests techniques</span>
+            </h3>
+            <ul class="list-disc pl-5 mt-3 space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <li><strong>Test de Ping ICMP :</strong> Réalisé vers une cible de contrôle définie pour valider la joignabilité et mesurer le temps de réponse (latence/perte de paquets).</li>
+              <li><strong>Test d'accès Routeur :</strong> Lorsqu’un routeur d'accès est présent et administrable, un essai de connexion confirme que l’équipement répond par le protocole autorisé (SSH/SNMP/HTTPS).</li>
+              <li><strong>Contrôle du lien RADIUS :</strong> Lorsque le protocole RADIUS est utilisé pour l'authentification de la session, son état est vérifié et consigné.</li>
+              <li><strong>Adaptabilité des contrôles :</strong> L’absence de routeur actif sur site ne doit pas bloquer la qualification du lien par les autres tests disponibles.</li>
+              <li><strong>Statuts de qualification :</strong> Chaque résultat est consigné avec un statut explicite : <em>Conforme</em>, <em>En échec</em>, <em>Non applicable</em> ou <em>À investiguer</em>, assorti d'un commentaire technique en cas d'anomalie.</li>
+            </ul>
+          </div>
+
+          <!-- 3.4 Alertes e-mail et supervision proactive -->
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h3 class="font-outfit font-bold text-base text-cyan-400 flex items-center gap-2">
+              <i class="fa-solid fa-envelope-open-text"></i>
+              <span>3.4 Alertes e-mail et supervision proactive</span>
+            </h3>
+            <ul class="list-disc pl-5 mt-3 space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <li>Centreon 2 génère une <strong>notification automatique par e-mail</strong> dès qu'un service de lien Internet bascule à l'état indisponible (Critical / Down).</li>
+              <li><strong>Paramétrage fin :</strong> Définition des listes de diffusion, des plages horaires de notification (24/7 ou heures ouvrées), des temporisations anti-faux positifs et du message de retour à l'état normal (Recovery).</li>
+              <li><strong>Contenu enrichi de l'alerte :</strong> Les destinataires internes identifient immédiatement le lien concerné, le nom du client ou revendeur partenaire, son périmètre VI/VD et le détail du test en échec.</li>
+              <li><strong>Validation par scénario de test :</strong> Un test contrôlé de coupure valide la bonne réception du courriel par l'équipe avant passage en production.</li>
+              <li><strong>Objectif proactif :</strong> Permettre à l'équipe technique d'engager le diagnostic et de déclencher les actions correctives <strong>avant</strong> que le partenaire revendeur ne constate ou ne signale l'incident.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 4 : Modèle de Supervision et d’Exploitation -->
+      <section id="section-4" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+            4
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Modèle de Supervision et d’Exploitation</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div class="flex items-center gap-2 text-cyan-400 text-sm font-bold mb-2">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>4.1 Segmentation VI / VD</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Les équipes consultent les équipements selon leur périmètre. Les liens VI et VD sont étanches et clairement identifiables. Les droits d'accès et ACL garantissent la stricte visibilité des responsabilités de chacun.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div class="flex items-center gap-2 text-stelogy-yellow text-sm font-bold mb-2">
+              <i class="fa-solid fa-headset"></i>
+              <span>4.2 Traitement des Incidents</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              L'e-mail d'alerte constitue le déclencheur de détection. Le processus de prise en charge, d'investigation N1/N2, d'escalade vers l'opérateur de collecte et de clôture est documenté pour l'exploitation.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div class="flex items-center gap-2 text-emerald-400 text-sm font-bold mb-2">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>4.3 Services Associés</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Supervision passive continue pour les équipes techniques et supervision personnalisable pour les partenaires via des vues dédiées et des tableaux de bord synthétiques.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 : Ressources Humaines Nécessaires -->
+      <section id="section-5" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+            5
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Ressources Humaines Nécessaires</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <div class="flex items-center gap-2 text-cyan-400 font-bold text-sm mb-3">
+              <i class="fa-solid fa-users-gear"></i>
+              <span>5.1 Équipe Projet & Technique</span>
+            </div>
+            <ul class="space-y-2.5 text-xs text-slate-300">
+              <li>
+                <strong class="text-white">Mohamed RAGUED & Christophe LERICHE :</strong> Réalisation de l’export des données de Centreon 1, rapprochement unitaire avec la base Claris, qualification de la catégorie VI/VD, et préparation du fichier d'injection.
+              </li>
+              <li>
+                <strong class="text-white">Équipe de Production / Supervision :</strong> Création et injection des hôtes/services sous Centreon 2, paramétrage des contrôles techniques (ping, SNMP, RADIUS) et configuration des règles d’accès ACL.
+              </li>
+              <li>
+                <strong class="text-white">Référent Base Claris :</strong> Support à la validation des informations de rattachement lors d'incertitudes ou de données manquantes.
+              </li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <div class="flex items-center gap-2 text-stelogy-yellow font-bold text-sm mb-3">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>5.2 Équipe d’Exploitation</span>
+            </div>
+            <ul class="space-y-2.5 text-xs text-slate-300">
+              <li>
+                <strong class="text-white">Support & Supervision NOC :</strong> Réception des alertes e-mail d'indisponibilité en temps réel, qualification des alertes et déclenchement des procédures d'escalade.
+              </li>
+              <li>
+                <strong class="text-white">Responsables des Périmètres VI et VD :</strong> Validation des règles de rattachement, arbitrage des cas particuliers et suivi des indicateurs de disponibilité.
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 6 : Plan de Mise en Œuvre en 8 Phases -->
+      <section id="section-6" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+            6
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Plan de Mise en Œuvre (8 Phases Séquentielles)</h2>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-300 mb-6">
+          Le déploiement et la fiabilisation de Centreon 2 sont exécutés selon une méthodologie rigoureuse en 8 étapes :
+        </p>
+
+        <div class="space-y-3">
+          
+          <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+            <div>
+              <h4 class="font-bold text-white text-xs sm:text-sm">Phase 1 : Export Centreon 1</h4>
+              <p class="text-xs text-slate-300 mt-0.5">Extraction exhaustive des liens présents dans Centreon 1 et sauvegarde d’une copie de référence pour le suivi et l'audit de la reprise.</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+            <div>
+              <h4 class="font-bold text-white text-xs sm:text-sm">Phase 2 : Qualification via Claris</h4>
+              <p class="text-xs text-slate-300 mt-0.5">Vérification dans la base Claris de la catégorie exacte (Vente Indirecte ou Vente Directe) et comparaison minutieuse des informations disponibles pour chaque lien.</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+            <div>
+              <h4 class="font-bold text-white text-xs sm:text-sm">Phase 3 : Nettoyage & Arbitrage</h4>
+              <p class="text-xs text-slate-300 mt-0.5">Repérage des doublons, des anciennes entrées et des liens résiliés/non fonctionnels, puis consignation formalisée de la décision (reprise, mise à jour ou archivage).</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
+            <div>
+              <h4 class="font-bold text-white text-xs sm:text-sm">Phase 4 : Création dans Centreon 2</h4>
+              <p class="text-xs text-slate-300 mt-0.5">Ajout des liens Internet qualifiés (avec ou sans routeur actif) et organisation des hôtes et services par groupes étanches selon le périmètre VI/VD.</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">5</span>
+            <div>
+              <h4 class="font-bold text-white text-xs sm:text-sm">Phase 5 : Tests Techniques Multiples</h4>
+              <p class="text-xs text-slate-300 mt-0.5">Vérification par ping ICMP, test de connexion au routeur lorsqu'il est actif et contrôle de l'état RADIUS lorsque le service s'applique.</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">6</span>
+            <div>
+              <h4 class="font-bold text-white text-xs sm:text-sm">Phase 6 : Configuration des Alertes</h4>
+              <p class="text-xs text-slate-300 mt-0.5">Paramétrage des listes de diffusion e-mail, temporisations et validation de l’envoi au moyen d’un scénario de coupure contrôlé.</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">7</span>
+            <div>
+              <h4 class="font-bold text-white text-xs sm:text-sm">Phase 7 : Recette & Validation</h4>
+              <p class="text-xs text-slate-300 mt-0.5">Contrôle de conformité de l'inventaire, vérification de l'absence totale de mélange entre VI et VD et test grandeur nature du flux d'alerting.</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">8</span>
+            <div>
+              <h4 class="font-bold text-white text-xs sm:text-sm">Phase 8 : Mise en Service Opérationnelle</h4>
+              <p class="text-xs text-slate-300 mt-0.5">Validation formelle par les responsables VI et VD, communication aux équipes d’exploitation et diffusion de la documentation technique.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 7 : Conclusion -->
+      <section id="section-7" class="glass-card rounded-2xl p-6 sm:p-8 border border-cyan-500/40 bg-gradient-to-b from-slate-900 to-slate-950">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+            7
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Conclusion</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          La mise en place de <strong>Centreon 2</strong> fournit un <strong>inventaire de liens Internet fiable et à jour</strong>, rigoureusement vérifié avec la base Claris et clairement séparé entre la Vente Indirecte et la Vente Directe. La reprise des liens, y compris ceux sans routeur actif, s’accompagne de contrôles techniques adaptés et d’alertes e-mail immédiates en cas d’indisponibilité. Cette organisation permet aux équipes techniques de <strong>détecter les coupures plus tôt et d’engager un diagnostic proactif avant toute réclamation du partenaire revendeur</strong>.
+        </p>
+
+        <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            <span class="text-xs font-mono text-slate-400">Document Cadre rédigé par Mohamed RAGUED (Stelogy)</span>
+          </div>
+          <div class="flex gap-2">
+            <a href="index.html#projets" class="btn-primary-yellow py-2 px-4 text-xs font-bold uppercase tracking-wider rounded-lg flex items-center gap-2">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Retour au Portfolio</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="mt-16 py-6 border-t border-slate-800/80 text-center text-xs text-slate-500 font-mono">
+    Portfolio BTS SIO SISR • Mohamed RAGUED • Cahier des Charges Projet Centreon 2 • Stelogy
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document d'Exploitation - Ajout Équipement Centreon NG | Stelogy - Mohamed RAGUED</title>
+  <meta name="description" content="Procédure opérationnelle officielle pour l'ajout d'équipement revendeur sous Centreon NG. Rédigé par J. Maillard et Mohamed Ragued (Stelogy Service Ingénierie).">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' r='48' cy='50' fill='%230B132B'/><text x='50' y='64' font-size='42' font-family='sans-serif' font-weight='bold' fill='%23FFD700' text-anchor='middle'>S+</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'night': '#070b19',
+            'slate-850': '#0d1527',
+            'stelogy-yellow': '#f59e0b',
+            'stelogy-blue': '#0284c7',
+            'stelogy-navy': '#0b132b',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            outfit: ['"Outfit"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-night text-slate-100 antialiased selection:bg-stelogy-yellow selection:text-night">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 py-3 bg-night/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+      <a href="index.html#projets" class="inline-flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-stelogy-yellow transition-colors">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Retour au Portfolio</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="cdc-centreon.html" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-500 text-[11px] font-mono font-bold text-cyan-400 hover:text-white inline-flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span class="hidden sm:inline">Cahier des Charges</span>
+        </a>
+        <a href="Ajout_equipement_Centreon_NG_Document_Exploitation.pdf" download class="btn-primary-yellow text-xs font-bold py-1.5 px-3 rounded-lg inline-flex items-center gap-1.5 shadow">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>Télécharger le PDF Original (5.5 Mo)</span>
+        </a>
+        <button onclick="window.print()" class="btn-outline-slate text-xs font-bold py-1.5 px-3 rounded-lg inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-print"></i>
+          <span>Imprimer</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Document Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+
+    <!-- Document Header Card -->
+    <div class="glass-card rounded-2xl p-6 sm:p-10 border border-slate-800 mb-10 relative overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono uppercase text-stelogy-yellow font-bold tracking-wider px-2 py-0.5 rounded bg-stelogy-yellow/15 border border-stelogy-yellow/30">
+              DOCUMENT D’EXPLOITATION • SERVICE INGÉNIERIE
+            </span>
+            <span class="text-xs font-mono text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/15">
+              Version 1.0 / 1.1
+            </span>
+          </div>
+          <h1 class="font-outfit font-black text-2xl sm:text-4xl text-white mt-1">
+            Ajout Équipement Centreon NG
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2">
+            Mode opératoire standardisé pour l'ajout, le paramétrage et la mise en supervision d'un équipement revendeur sous Centreon Nouvelle Génération.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
+            <div><i class="fa-solid fa-calendar text-stelogy-yellow mr-1.5"></i><strong>Date :</strong> 30/12/2025</div>
+            <div><i class="fa-solid fa-users text-cyan-400 mr-1.5"></i><strong>Auteurs :</strong> J. MAILLARD (Resp. Ingénierie) & Mohamed RAGUED (Alternant Technicien Support)</div>
+            <div><i class="fa-solid fa-shield-halved text-slate-400 mr-1.5"></i>Documentation Confidentielle Stelogy</div>
+          </div>
+        </div>
+        <img src="logo-stelogy-blanc.svg" alt="Logo Stelogy" class="h-10 w-auto self-start sm:self-center">
+      </div>
+
+      <!-- Quick Download Banner -->
+      <div class="mt-6 pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <div class="text-xs text-slate-400">
+          Ce document officiel de 11 pages est disponible au téléchargement direct sans aucune modification :
+        </div>
+        <a href="Ajout_equipement_Centreon_NG_Document_Exploitation.pdf" download class="btn-primary-yellow py-2.5 px-4 text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 shadow-md shadow-amber-500/20">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>Télécharger le PDF original (.pdf - 5.5 Mo)</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive Process Steps & Summary -->
+    <div class="space-y-10">
+
+      <!-- Fiche de suivi & Historique -->
+      <section class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <h3 class="font-outfit font-bold text-base text-white mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-clock-rotate-left text-stelogy-yellow"></i>
+          <span>Historique du document (Page 2/11)</span>
+        </h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900 text-slate-300 font-mono text-[11px] border-b border-slate-800">
+              <tr>
+                <th class="p-3">Version</th>
+                <th class="p-3">Date</th>
+                <th class="p-3">Descriptif</th>
+                <th class="p-3">Auteur</th>
+                <th class="p-3">Fonction</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/60 font-sans">
+              <tr class="hover:bg-slate-900/40">
+                <td class="p-3 font-mono text-stelogy-yellow font-bold">1.0</td>
+                <td class="p-3 text-slate-300 font-mono">30/12/2025</td>
+                <td class="p-3 text-slate-300">Initialisation du document</td>
+                <td class="p-3 text-white font-medium">J. MAILLARD</td>
+                <td class="p-3 text-slate-400">Resp. Ingénierie</td>
+              </tr>
+              <tr class="hover:bg-slate-900/40">
+                <td class="p-3 font-mono text-stelogy-yellow font-bold">1.0</td>
+                <td class="p-3 text-slate-300 font-mono">30/12/2025</td>
+                <td class="p-3 text-slate-300">Initialisation du document</td>
+                <td class="p-3 text-white font-semibold text-stelogy-yellow">M. RAGUED</td>
+                <td class="p-3 text-slate-400">Alternant Technicien Support</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Étape 1 : Connexion à la supervision -->
+      <section class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+            1
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Connexion à la supervision Centreon NG</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+          La supervision cliente est accessible à l’adresse sécurisée suivante :
+          <a href="https://monitoring01.elo.stelogy.com/" target="_blank" class="text-cyan-400 hover:underline font-mono font-bold ml-1">https://monitoring01.elo.stelogy.com/</a>
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h4 class="font-bold text-white mb-2 text-sm text-emerald-400 flex items-center gap-2">
+              <i class="fa-solid fa-id-badge"></i>
+              <span>Méthode 1 : Compte AD Prod (Prioritaire)</span>
+            </h4>
+            <p class="text-slate-300 leading-relaxed">
+              Saisir son identifiant Windows Active Directory de production (login réseau interne) et mot de passe associé. Méthode standard recommandée à utiliser en premier pour bénéficier des privilèges d'ingénierie et de support.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h4 class="font-bold text-white mb-2 text-sm text-cyan-400 flex items-center gap-2">
+              <i class="fa-solid fa-key"></i>
+              <span>Méthode 2 : Microsoft Office SSO OpenID</span>
+            </h4>
+            <p class="text-slate-300 leading-relaxed">
+              Cliquer sur <span class="text-white font-mono font-bold">Se connecter avec openid</span> &rarr; Sélectionner <span class="text-white font-mono">Microsoft Office Stelogy</span> &rarr; Authentification avec l'adresse mail Stelogy et mot de passe Microsoft.
+            </p>
+            <p class="text-amber-400 font-mono text-[11px] mt-2">
+              <i class="fa-solid fa-triangle-exclamation mr-1"></i> Attention : si les droits ne sont pas corrects par cette méthode, avertir l'ingénierie.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Étape 2 : Configuration d’un hôte -->
+      <section class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-stelogy-yellow/20 text-stelogy-yellow flex items-center justify-center font-mono font-bold text-sm">
+            2
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Configuration et Création d’un Hôte</h2>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-300 mb-4">
+          Accéder à la roue crantée en haut à gauche &rarr; <strong class="text-white">Configuration &gt; Hôtes &gt; Ajouter</strong>.
+        </p>
+
+        <!-- Champs obligatoires à remplir -->
+        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-4 text-xs">
+          <h4 class="font-bold text-sm text-stelogy-yellow">Champs obligatoires de l'onglet « Configuration de l’hôte » :</h4>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-300">
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <span class="font-mono text-cyan-400 font-bold block mb-1">Nom de l'hôte (Format strict) :</span>
+              <p class="text-white font-mono text-xs">Nom_du_revendeur-Nom_du_client</p>
+              <p class="text-[11px] text-slate-400 mt-1">Règle d'or : ne jamais mettre d'espace, privilégier l'underscore <code class="text-stelogy-yellow">_</code>.</p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <span class="font-mono text-cyan-400 font-bold block mb-1">Alias & Adresse IP :</span>
+              <p class="text-white font-mono text-xs">Alias = identique au nom</p>
+              <p class="text-[11px] text-slate-400 mt-1">Adresse IP = adresse IP publique ou privée attribuée au client.</p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <span class="font-mono text-cyan-400 font-bold block mb-1">Communauté SNMP & Version :</span>
+              <p class="text-white font-mono text-xs">Communauté définie & Version (v2c / v3)</p>
+              <p class="text-[11px] text-slate-400 mt-1">Permet l'interrogation automatique des métriques d'interface et CPU.</p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <span class="font-mono text-cyan-400 font-bold block mb-1">Serveur de supervision (Poller) :</span>
+              <p class="text-white font-mono text-xs">Choix du poller de 1 à 5</p>
+              <p class="text-[11px] text-red-400 mt-1 font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Attention : Ne jamais sélectionner le Central !</p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <span class="font-mono text-cyan-400 font-bold block mb-1">Fuseau horaire & Modèles :</span>
+              <p class="text-white font-mono text-xs">Europe/Paris • Modèle équipement (ex: TPLINK_ER706W)</p>
+              <p class="text-[11px] text-slate-400 mt-1">Cocher obligatoirement : <strong class="text-emerald-400">Créer aussi les services liés aux modèles : OUI</strong>.</p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <span class="font-mono text-cyan-400 font-bold block mb-1">Groupe d'accès aux ressources :</span>
+              <p class="text-white font-mono text-xs">Production_VI</p>
+              <p class="text-[11px] text-slate-400 mt-1">Garantit la segmentation et le contrôle d'accès conforme au périmètre VI.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Onglet Relations -->
+        <div class="mt-6 p-5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3 text-xs">
+          <h4 class="font-bold text-sm text-cyan-400">Règles de l'onglet « Relations & Groupes d’hôtes » :</h4>
+          <p class="text-slate-300">
+            L’ensemble des groupes d’hôtes réservés à la Vente Indirecte commence impérativement par le préfixe <strong class="text-stelogy-yellow font-mono">VI_</strong>.
+          </p>
+          <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+            <span class="text-white font-bold block mb-1">Informations à associer dans le champ « Groupes d’hôtes » :</span>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-300 text-xs">
+              <li><strong>Modèle de l'équipement :</strong> TPLINK, Cisco, Mikrotik...</li>
+              <li><strong>Gestion de l'équipement :</strong> <code class="text-cyan-400 font-mono">Production_VI</code>, <code class="text-cyan-400 font-mono">Exploitation</code>...</li>
+              <li><strong>Lien(s) opérateur(s) :</strong> IELO, Covage, Orange... (ou groupe dédié si lien nu).</li>
+              <li><strong>Secours 4G :</strong> Indiquer le fournisseur de la carte SIM de secours le cas échéant.</li>
+              <li><strong>Accès Partenaire VI :</strong> Si le partenaire dispose d'un accès dédié à la supervision, associer son groupe d'hôtes (Exemple : <code class="text-stelogy-yellow font-mono">FOXCHIP</code>).</li>
+            </ul>
+          </div>
+          <p class="text-emerald-400 text-xs font-semibold">
+            &rarr; Cliquer sur <strong>Enregistrer</strong>. L'hôte apparaît alors dans la table de configuration.
+          </p>
+        </div>
+      </section>
+
+      <!-- Étape 2.2 : Rechargement du poller en deux étapes -->
+      <section class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-mono font-bold text-sm">
+            3
+          </div>
+          <h2 class="font-outfit font-bold text-xl text-white">Rechargement Méthodique du Poller (Collecteur)</h2>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-300 mb-4">
+          Aller dans la roue crantée &rarr; <strong class="text-white">Collecteurs &gt; Collecteurs</strong>. Cocher le poller cible (ex : <span class="font-mono text-cyan-400">Poller 2</span>) puis cliquer sur <strong class="text-white">Exporter la configuration</strong>.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-6 h-6 rounded-full bg-stelogy-yellow/20 text-stelogy-yellow font-mono font-bold flex items-center justify-center text-xs">A</span>
+              <h4 class="font-bold text-white text-sm">Étape 1 : Génération & Débogage</h4>
+            </div>
+            <p class="text-slate-300 mb-2">Cocher <strong>uniquement les deux premières cases</strong> :</p>
+            <ul class="space-y-1 font-mono text-[11px] text-slate-300 list-disc pl-5">
+              <li>[X] Générer les fichiers de configuration</li>
+              <li>[X] Lancer le débogage du moteur de supervision (-v)</li>
+            </ul>
+            <p class="mt-3 text-[11px] text-slate-400">
+              Cliquer sur <strong>Exporter</strong>. Vérifier dans la console : <span class="text-emerald-400 font-bold">0 warning, 0 critique</span>. Si OK, passer à l'étape suivante.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 font-mono font-bold flex items-center justify-center text-xs">B</span>
+              <h4 class="font-bold text-white text-sm">Étape 2 : Déplacement & Redémarrage</h4>
+            </div>
+            <p class="text-slate-300 mb-2">Cocher les <strong>deux cases suivantes</strong> :</p>
+            <ul class="space-y-1 font-mono text-[11px] text-slate-300 list-disc pl-5">
+              <li>[X] Déplacer les fichiers générés</li>
+              <li>[X] Redémarrer l'ordonnanceur (Méthode : Recharger)</li>
+            </ul>
+            <p class="mt-3 text-[11px] text-slate-400">
+              Cliquer sur <strong>Exporter</strong>. Le statut du poller passe de <span class="text-red-400 font-bold">OUI (rouge)</span> à <span class="text-emerald-400 font-bold">NON (vert)</span>.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="mt-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+          <p class="font-outfit font-bold text-emerald-400 text-sm">
+            <i class="fa-solid fa-circle-check mr-2"></i> L'équipement revendeur est désormais actif et opérationnel en supervision !
+          </p>
+        </div>
+      </section>
+
+      <!-- Visualiseur Intégré du Document PDF Original -->
+      <section class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h3 class="font-outfit font-bold text-base text-white flex items-center gap-2">
+            <i class="fa-solid fa-file-pdf text-red-400"></i>
+            <span>Visualiseur du document original complet (11 pages)</span>
+          </h3>
+          <a href="Ajout_equipement_Centreon_NG_Document_Exploitation.pdf" download class="btn-primary-yellow text-xs font-bold py-1.5 px-3 rounded-lg inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-download"></i>
+            <span>Télécharger (.pdf - 5.5 Mo)</span>
+          </a>
+        </div>
+        
+        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <iframe src="Ajout_equipement_Centreon_NG_Document_Exploitation.pdf" class="w-full h-[750px] border-none" title="Procédure Ajout Équipement Centreon NG PDF">
+            <div class="p-8 text-center text-slate-400 text-xs">
+              Votre navigateur ne prend pas en charge l'affichage direct des PDF.
+              <a href="Ajout_equipement_Centreon_NG_Document_Exploitation.pdf" download class="text-stelogy-yellow underline font-bold ml-1">Cliquez ici pour télécharger le fichier PDF original</a>.
+            </div>
+          </iframe>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="mt-16 py-6 border-t border-slate-800/80 text-center text-xs text-slate-500 font-mono">
+    Portfolio BTS SIO SISR • Mohamed RAGUED • Document d'Exploitation Centreon NG • Stelogy Service Ingénierie
+  </footer>
+
+</body>
+</html>

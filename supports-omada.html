@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supports Internes & Diaporamas - Gestion Support OMADA | Stelogy - Mohamed RAGUED</title>
+  <meta name="description" content="Supports de formation et guides d'exploitation internes pour l'équipe support Stelogy : Arbre de diagnostic FTTH et Gestion routeur Omada Cloud. Production : Christophe Leriche, Mohamed Ragued.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' r='48' cy='50' fill='%230B132B'/><text x='50' y='64' font-size='42' font-family='sans-serif' font-weight='bold' fill='%23FFD700' text-anchor='middle'>S+</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'night': '#070b19',
+            'slate-850': '#0d1527',
+            'stelogy-yellow': '#f59e0b',
+            'stelogy-blue': '#0284c7',
+            'stelogy-navy': '#0b132b',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            outfit: ['"Outfit"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-night text-slate-100 antialiased selection:bg-stelogy-yellow selection:text-night">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 py-3 bg-night/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+      <a href="index.html#projets" class="inline-flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-stelogy-yellow transition-colors">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Retour au Portfolio</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="cdc-omada.html" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-stelogy-yellow text-[11px] font-mono font-bold text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-clipboard-list text-emerald-400"></i>
+          <span class="hidden sm:inline">Cahier des Charges</span>
+        </a>
+        <a href="lld-omada.html" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-stelogy-yellow text-[11px] font-mono font-bold text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-book text-stelogy-yellow"></i>
+          <span class="hidden sm:inline">LLD</span>
+        </a>
+        <button onclick="window.print()" class="btn-outline-slate text-xs font-bold py-1.5 px-3 rounded-lg inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-print"></i>
+          <span>Imprimer</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Document Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+
+    <!-- Document Header Card -->
+    <div class="glass-card rounded-2xl p-6 sm:p-10 border border-slate-800 mb-10 relative overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-slate-800">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="text-xs font-mono uppercase text-stelogy-yellow font-bold tracking-wider px-2 py-0.5 rounded bg-stelogy-yellow/15 border border-stelogy-yellow/30">
+              SUPPORTS INTERNES STELOGY • VERSION 1.0
+            </span>
+            <span class="text-xs font-mono text-cyan-400 px-2 py-0.5 rounded bg-cyan-500/15">
+              Production Équipe Support
+            </span>
+          </div>
+          <h1 class="font-outfit font-black text-2xl sm:text-4xl text-white mt-1">
+            Guides & Procédures Internes OMADA
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2">
+            Uniformisation des pratiques techniques de l'équipe Support & Production Vente Indirecte Stelogy.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
+            <div><i class="fa-solid fa-bullseye text-stelogy-yellow mr-1.5"></i><strong>Objectif :</strong> Uniformiser les pratiques de l'équipe</div>
+            <div><i class="fa-solid fa-users text-emerald-400 mr-1.5"></i><strong>Production :</strong> Christophe LERICHE & Mohamed RAGUED</div>
+          </div>
+        </div>
+        <img src="logo-stelogy-blanc.svg" alt="Logo Stelogy" class="h-10 w-auto self-start sm:self-center">
+      </div>
+
+      <!-- Quick Action Downloads -->
+      <div class="mt-6 pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <div class="text-xs text-slate-400">
+          Télécharger les 2 diaporamas PowerPoint officiels utilisés en interne :
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="Support_FTTH_Arbre_de_Diagnostic_Omada.pptx" download class="py-2 px-3 text-xs font-bold text-slate-200 hover:text-white bg-slate-900 hover:bg-slate-800 border border-orange-500/40 rounded-lg flex items-center gap-2 transition-all">
+            <i class="fa-solid fa-file-powerpoint text-orange-400"></i>
+            <span>Arbre Diagnostic FTTH (.pptx - 818 Ko)</span>
+          </a>
+          <a href="Support_Routeur_Gestion_Omada_Cloud.pptx" download class="py-2 px-3 text-xs font-bold text-slate-200 hover:text-white bg-slate-900 hover:bg-slate-800 border border-orange-500/40 rounded-lg flex items-center gap-2 transition-all">
+            <i class="fa-solid fa-file-powerpoint text-orange-400"></i>
+            <span>Gestion Routeur Omada (.pptx - 4.4 Mo)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Presentation Selector Pills -->
+    <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+      <a href="#support-1" class="py-2.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-stelogy-yellow/40 text-xs sm:text-sm font-bold text-white transition-all flex items-center gap-2">
+        <i class="fa-solid fa-network-wired text-stelogy-yellow"></i>
+        <span>Support 1 : Arbre de Diagnostic FTTH (9 Diapos)</span>
+      </a>
+      <a href="#support-2" class="py-2.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-xs sm:text-sm font-bold text-white transition-all flex items-center gap-2">
+        <i class="fa-solid fa-sliders text-cyan-400"></i>
+        <span>Support 2 : Gestion Routeur & Liens Omada (14 Diapos)</span>
+      </a>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- SUPPORT 1 : ARBRE DE DIAGNOSTIC FTTH                                      -->
+    <!-- ========================================================================= -->
+    <section id="support-1" class="glass-card rounded-2xl p-6 sm:p-10 border border-stelogy-yellow/30 mb-14 space-y-8">
+      
+      <div class="border-b border-slate-800 pb-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded bg-orange-500/15 border border-orange-500/30 text-orange-400 font-mono text-xs font-bold">
+            SUPPORT 1 • DIAPORAMA TECHNIQUE N1/N2
+          </span>
+          <span class="text-xs font-mono text-slate-400">9 Diapositives • Version 1</span>
+        </div>
+        <h2 class="font-outfit font-black text-2xl sm:text-3xl text-white mt-2">
+          Arbre de Diagnostic – Support Lien Fibre FTTH via Omada Cloud
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Procédure séquentielle complète : vérification de l’équipement, du port WAN, du signal optique, de la configuration WAN, jusqu'à l'escalade opérateur FAI.
+        </p>
+      </div>
+
+      <!-- Diapo 2 : Les 5 Étapes Séquentielles -->
+      <div>
+        <h3 class="font-outfit font-bold text-lg text-white mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-list-ol text-stelogy-yellow"></i>
+          <span>Vue d'ensemble des 5 étapes séquentielles</span>
+        </h3>
+        <p class="text-xs text-slate-400 mb-4 font-mono">
+          Principe fondamental : à chaque étape, un « Non » déclenche immédiatement une action corrective avant de passer à la suivante.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+          
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto mb-2 text-base font-bold">1</div>
+              <h4 class="font-bold text-white text-xs">Équipement en ligne ?</h4>
+              <p class="text-[11px] text-slate-400 mt-1">Statut Omada Cloud</p>
+            </div>
+            <span class="text-[10px] text-stelogy-yellow font-mono mt-3">&rarr; Vers Étape 2</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center mx-auto mb-2 text-base font-bold">2</div>
+              <h4 class="font-bold text-white text-xs">Port WAN actif ?</h4>
+              <p class="text-[11px] text-slate-400 mt-1">Contrôleur Omada</p>
+            </div>
+            <span class="text-[10px] text-stelogy-yellow font-mono mt-3">&rarr; Vers Étape 3</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-2 text-base font-bold">3</div>
+              <h4 class="font-bold text-white text-xs">Signal optique correct ?</h4>
+              <p class="text-[11px] text-slate-400 mt-1">Port WAN 2 / ONT (dBm)</p>
+            </div>
+            <span class="text-[10px] text-stelogy-yellow font-mono mt-3">&rarr; Vers Étape 4</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-2 text-base font-bold">4</div>
+              <h4 class="font-bold text-white text-xs">Connexion WAN établie ?</h4>
+              <p class="text-[11px] text-slate-400 mt-1">PPPoE / DHCP / VLAN</p>
+            </div>
+            <span class="text-[10px] text-stelogy-yellow font-mono mt-3">&rarr; Vers Étape 5</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-red-500/30 text-center flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center mx-auto mb-2 text-base font-bold">5</div>
+              <h4 class="font-bold text-white text-xs">Escalade FAI / OI</h4>
+              <p class="text-[11px] text-slate-400 mt-1">Si échec persistant</p>
+            </div>
+            <span class="text-[10px] text-red-400 font-mono mt-3">Ticket Carrier</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Diapos 3 à 7 : Détail des étapes -->
+      <div class="space-y-4 pt-4 border-t border-slate-800">
+        
+        <!-- Étape 1 -->
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+          <div class="flex items-center justify-between">
+            <h4 class="font-outfit font-bold text-sm text-white flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 text-xs font-mono">Étape 1</span>
+              <span>Équipement en ligne dans Omada Cloud ?</span>
+            </h4>
+            <span class="text-xs font-mono text-slate-400">omada.tplinkcloud.com</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3 text-xs">
+            <div>
+              <p class="text-slate-300 font-semibold mb-1">Où vérifier :</p>
+              <p class="text-slate-400">Sélectionner le site concerné en mode vue MSP &rarr; Menu <strong>Devices</strong> : repérer l'équipement dans la liste.</p>
+              <div class="mt-2 space-y-1">
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><strong class="text-white">Vert (Connected) :</strong> Communique bien avec le contrôleur.</div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span><strong class="text-white">Gris (Disconnected) :</strong> Pas de remontée Cloud.</div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><strong class="text-white">Orange (Pending / Isolated) :</strong> Détecté en local mais non adopté ou défaut comm.</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <span class="text-stelogy-yellow font-bold block mb-1">Actions si « Non » (Hors ligne) :</span>
+              <p class="text-slate-300">Vérifier l'alimentation secteur du routeur et le câblage vers le switch. Contrôler le jeton (token) Cloud et la synchronisation du site. Passer à l'étape 2 si l'équipement est bien joignable.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Étape 2 -->
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+          <div class="flex items-center justify-between">
+            <h4 class="font-outfit font-bold text-sm text-white flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 text-xs font-mono">Étape 2</span>
+              <span>Port WAN actif dans Omada ?</span>
+            </h4>
+            <span class="text-xs font-mono text-slate-400">Aperçu &gt; Device details</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3 text-xs">
+            <div>
+              <p class="text-slate-300 font-semibold mb-1">Points de contrôle :</p>
+              <p class="text-slate-400">Statut du port WAN : <strong>Up / Down</strong>. Vérifier si le port n'a pas été désactivé administrativement dans la configuration de l'appareil.</p>
+              <p class="text-slate-400 mt-1">Contrôler physiquement le connecteur RJ45 ou fibre entre l'ONT et le port WAN du routeur.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <span class="text-stelogy-yellow font-bold block mb-1">Actions si « Non » (Port Down) :</span>
+              <p class="text-slate-300">Vérifier le cordon RJ45 entre l'ONT et WAN2 du routeur. Réactiver administrativement le port si nécessaire. Si le port passe Up, passer à l'étape 3.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Étape 3 : Seuils de signal optique -->
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+          <div class="flex items-center justify-between">
+            <h4 class="font-outfit font-bold text-sm text-white flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 text-xs font-mono">Étape 3</span>
+              <span>Signal optique correct (Mesure Rx en dBm) ?</span>
+            </h4>
+            <span class="text-xs font-mono text-slate-400">Module WAN / ONT</span>
+          </div>
+          <div class="mt-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3 text-xs">
+              <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+                <span class="font-mono text-emerald-400 font-bold block">&gt; -25 dBm</span>
+                <span class="text-white font-semibold">Niveau Correct</span>
+                <p class="text-[11px] text-slate-400 mt-1">Puissance optimale, transmission laser parfaite.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
+                <span class="font-mono text-amber-400 font-bold block">-25 à -28 dBm</span>
+                <span class="text-white font-semibold">Signal Dégradé</span>
+                <p class="text-[11px] text-slate-400 mt-1">À surveiller attentivement (risque de micro-coupures).</p>
+              </div>
+              <div class="p-3 rounded-lg bg-red-500/10 border border-red-500/30">
+                <span class="font-mono text-red-400 font-bold block">&lt; -28 dBm ou LOS</span>
+                <span class="text-white font-semibold">Signal Insuffisant / Perte</span>
+                <p class="text-[11px] text-slate-400 mt-1">Rupture de fibre ou connecteur défectueux (côté OI).</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-300">
+              <strong>Si échec :</strong> Suspicion directe sur la ligne optique de l'Opérateur d'Infrastructure (OI). Si le signal est supérieur à -25 dBm, passer à l'étape 4.
+            </p>
+          </div>
+        </div>
+
+        <!-- Étape 4 & 5 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+            <h4 class="font-outfit font-bold text-sm text-white flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs font-mono">Étape 4</span>
+              <span>Connexion WAN établie (PPPoE/DHCP)</span>
+            </h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Vérifier le mode configuré (PPPoE, DHCP ou IP Statique) et l'adresse IP WAN attribuée. Contrôler les identifiants PPPoE (login/mot de passe), le VLAN opérateur (ex: VLAN 835 / 4001). Si authentification en échec malgré un bon signal optique, pointe vers une erreur de config côté Production ELO.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-red-500/30">
+            <h4 class="font-outfit font-bold text-sm text-white flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 text-xs font-mono">Étape 5</span>
+              <span>Escalade Opérateur / FAI</span>
+            </h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              À déclencher si le blocage optique ou d'authentification persiste sans solution côté LAN/Omada. Le ticket doit obligatoirement comporter : <strong>Niveau Rx/Tx mesuré en dBm</strong>, <strong>horodatage précis de la coupure</strong>, <strong>logs d'événements Omada</strong> et <strong>résultat des étapes 1 à 4</strong>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Diapo 8 : Checklist Rapide -->
+      <div class="pt-4 border-t border-slate-800">
+        <h3 class="font-outfit font-bold text-base text-white mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-clipboard-check text-emerald-400"></i>
+          <span>Checklist Rapide de Diagnostic FTTH (Diapo 8/8)</span>
+        </h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900 text-slate-300 font-mono text-[11px] border-b border-slate-800">
+              <tr>
+                <th class="p-3 w-16 text-center">Étape</th>
+                <th class="p-3">Vérification</th>
+                <th class="p-3">Où regarder</th>
+                <th class="p-3 text-stelogy-yellow">Si échec &rarr; Action corrective</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/60 font-sans">
+              <tr class="hover:bg-slate-900/40">
+                <td class="p-3 font-mono text-center font-bold text-cyan-400">1</td>
+                <td class="p-3 text-white font-medium">Équipement en ligne ?</td>
+                <td class="p-3 text-slate-300 font-mono text-[11px]">Omada Cloud &gt; Devices</td>
+                <td class="p-3 text-slate-300">Alimentation électrique / câblage switch / token Cloud</td>
+              </tr>
+              <tr class="hover:bg-slate-900/40">
+                <td class="p-3 font-mono text-center font-bold text-blue-400">2</td>
+                <td class="p-3 text-white font-medium">Port WAN actif ?</td>
+                <td class="p-3 text-slate-300 font-mono text-[11px]">Aperçu Omada &gt; Device details</td>
+                <td class="p-3 text-slate-300">Câblage ONT &harr; Routeur (RJ45 / fibre) / Activer port</td>
+              </tr>
+              <tr class="hover:bg-slate-900/40">
+                <td class="p-3 font-mono text-center font-bold text-amber-400">3</td>
+                <td class="p-3 text-white font-medium">Signal optique correct ?</td>
+                <td class="p-3 text-slate-300 font-mono text-[11px]">PORT WAN / ONT (Rx dBm)</td>
+                <td class="p-3 text-slate-300">Connecteur encrassé, rupture fibre, ONT défectueux &rarr; OI</td>
+              </tr>
+              <tr class="hover:bg-slate-900/40">
+                <td class="p-3 font-mono text-center font-bold text-emerald-400">4</td>
+                <td class="p-3 text-white font-medium">Connexion WAN établie ?</td>
+                <td class="p-3 text-slate-300 font-mono text-[11px]">Config WAN (PPPoE / DHCP)</td>
+                <td class="p-3 text-slate-300">Contrôler identifiants, VLAN opérateur &rarr; ELO Production</td>
+              </tr>
+              <tr class="hover:bg-slate-900/40">
+                <td class="p-3 font-mono text-center font-bold text-red-400">5</td>
+                <td class="p-3 text-white font-medium">Non résolu</td>
+                <td class="p-3 text-slate-300 font-mono text-[11px]">Escalade OI / Carrier</td>
+                <td class="p-3 text-slate-300">Ticket opérateur avec mesure Rx/Tx, horodatage et logs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SUPPORT 2 : GESTION ROUTEUR & LIENS OMADA CLOUD                           -->
+    <!-- ========================================================================= -->
+    <section id="support-2" class="glass-card rounded-2xl p-6 sm:p-10 border border-cyan-500/30 mb-10 space-y-8">
+      
+      <div class="border-b border-slate-800 pb-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-bold">
+            SUPPORT 2 • GUIDE OPÉRATIONNEL OMADA
+          </span>
+          <span class="text-xs font-mono text-slate-400">14 Diapositives • Version 1</span>
+        </div>
+        <h2 class="font-outfit font-black text-2xl sm:text-3xl text-white mt-2">
+          Gestion Support Lien et Routeur via Omada Cloud
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Procédures d'exploitation détaillées, dépannage des liens WAN et LTE, paramétrage APN, et configuration du routeur TP-Link ER706W-4G.
+        </p>
+      </div>
+
+      <!-- Point 1 : Procédures de diagnostic WAN & LTE -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- WAN Déconnecté -->
+        <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+          <h3 class="font-outfit font-bold text-sm text-stelogy-yellow flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>Si le WAN est déconnecté dans OMADA :</span>
+          </h3>
+          <ul class="space-y-2 text-xs text-slate-300 list-disc pl-5">
+            <li><strong>Reboot électrique</strong> de l'ONT opérateur.</li>
+            <li>Vérifier le câble Ethernet entre le port LAN de l'ONT et le port WAN du routeur.</li>
+            <li>Contrôler l'état des voyants de l'ONT (si voyant LOS rouge ou défaut, ouvrir un ticket opérateur FAI).</li>
+            <li>Vérifier sur le port LAN s'il y a bien un câble branché vers les équipements locaux.</li>
+            <li>Vérifier les paramètres <strong>Radius / L2TP</strong> du WAN 2 (<code class="text-amber-400 font-mono">l2tp.stelogy.net</code>).</li>
+            <li>Vérifier la configuration du LAN et de l'étendue DHCP.</li>
+          </ul>
+        </div>
+
+        <!-- LTE Hors Service -->
+        <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+          <h3 class="font-outfit font-bold text-sm text-cyan-400 flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-sim-card"></i>
+            <span>Si le LTE est hors service dans OMADA :</span>
+          </h3>
+          <ul class="space-y-2 text-xs text-slate-300 list-disc pl-5">
+            <li>Vérifier que la carte <strong>Nano SIM</strong> est insérée dans le bon port (SIM1).</li>
+            <li>Vérifier que les deux <strong>antennes 4G ANT</strong> soient bien vissées sur les borniers externes.</li>
+            <li>Observer les <strong>voyants LTE Signal</strong> (3 barres vertes sur la façade avant).</li>
+            <li>Vérifier que le routeur soit positionné en <strong>hauteur</strong> dans la baie de brassage pour maximiser la réception radio.</li>
+            <li>Vérifier la configuration de l'APN :
+              <ul class="list-circle pl-4 mt-1 text-slate-400">
+                <li>Carte SIM Orange : profil manuel APN <code class="text-white font-mono">netvoip</code> (authentification CHAP).</li>
+                <li>Carte SIM Bouygues Telecom : configuration APN automatique.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Point 2 : Inspection Physique & Voyants LEDs du Routeur ER706W-4G -->
+      <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
+        <h3 class="font-outfit font-bold text-base text-white mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-microchip text-stelogy-yellow"></i>
+          <span>Façade avant et Voyants d'état du Routeur ER706W-4G</span>
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 p-2">
+            <img src="assets/presentations/p2_image12.png" alt="Voyants LEDs TP-Link ER706W-4G" class="w-full h-auto rounded-lg object-contain" onerror="this.src='assets/lld-omada/image88.jpeg'">
+            <p class="text-[11px] font-mono text-center text-slate-400 mt-2">Façade avant du TP-Link ER706W-4G avec barres de signal LTE et LEDs de statut</p>
+          </div>
+          <div class="space-y-3 text-xs text-slate-300">
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <span class="font-bold text-white block mb-1">LEDs SYS, WLAN, SFP :</span>
+              <span class="text-slate-400">SYS vert fixe (système opérationnel), WLAN vert clignotant (Wi-Fi 6 actif), SFP vert (module optique synchronisé).</span>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <span class="font-bold text-white block mb-1">LEDs LTE1 / LTE2 :</span>
+              <span class="text-slate-400">Vert fixe indique que la carte SIM est enregistrée sur le réseau mobile de l'opérateur (Orange ou Bouygues).</span>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+              <span class="font-bold text-white block mb-1">Barregraphe LTE Signal (3 niveaux) :</span>
+              <span class="text-slate-400">3 barres vertes allumées = excellente réception radio (&gt; -85 dBm RSRP). Moins de 2 barres impose de déporter les antennes 4G hors de la baie métallique.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Point 3 : Configurations Réseau (WAN2, LAN, APN, Wi-Fi) -->
+      <div class="space-y-4">
+        <h3 class="font-outfit font-bold text-base text-white flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-cyan-400"></i>
+          <span>Paramétrages clés validés dans Omada Cloud Controller</span>
+        </h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <span class="text-stelogy-yellow font-mono font-bold block mb-1">Configuration WAN 2 :</span>
+              <p class="text-slate-300">Type L2TP avec passerelle Stelogy :</p>
+              <ul class="text-[11px] font-mono text-slate-400 mt-2 space-y-1">
+                <li>Serveur : <span class="text-white">l2tp.stelogy.net</span></li>
+                <li>Utilisateur : <span class="text-white">RUN-TP-VI@...</span></li>
+                <li>MTU : <span class="text-white">1460</span> (Auto MSS)</li>
+                <li>Connexion automatique</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <span class="text-emerald-400 font-mono font-bold block mb-1">Configuration LAN & DHCP :</span>
+              <p class="text-slate-300">Réseau local d'entreprise :</p>
+              <ul class="text-[11px] font-mono text-slate-400 mt-2 space-y-1">
+                <li>VLAN : <span class="text-white">1 (Default)</span></li>
+                <li>Sous-réseau : <span class="text-white">192.168.1.1/24</span></li>
+                <li>Plage DHCP : <span class="text-white">.1 à .254</span></li>
+                <li>Bail DHCP : <span class="text-white">1440 min</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <span class="text-orange-400 font-mono font-bold block mb-1">Profil APN Carte SIM :</span>
+              <p class="text-slate-300">Paramétrage opérateur mobile :</p>
+              <ul class="text-[11px] font-mono text-slate-400 mt-2 space-y-1">
+                <li>Nom : <span class="text-white">STELOGY</span></li>
+                <li>APN : <span class="text-white">netvoip</span></li>
+                <li>Auth : <span class="text-white">CHAP</span></li>
+                <li>Réseau : <span class="text-white">4G préféré (SIM1)</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <span class="text-purple-400 font-mono font-bold block mb-1">Configuration WLAN Wi-Fi :</span>
+              <p class="text-slate-300">Réseau sans-fil haute performance :</p>
+              <ul class="text-[11px] font-mono text-slate-400 mt-2 space-y-1">
+                <li>SSID : <span class="text-white">Exemple / Client</span></li>
+                <li>Sécurité : <span class="text-white">WPA-Personnel</span></li>
+                <li>Bandes : <span class="text-white">2.4 GHz + 5 GHz</span></li>
+                <li>Vérif : <span class="text-white">Antennes vissées</span></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Diapo 14 : Conclusion & Clôture -->
+      <div class="p-4 rounded-xl bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border border-slate-800 text-center">
+        <h4 class="font-outfit font-bold text-white text-sm">Conclusion & Respect des Normes Internes</h4>
+        <p class="text-xs text-slate-300 mt-1 max-w-2xl mx-auto">
+          Ces deux présentations PowerPoint constituent le référentiel opérationnel officiel transmis aux techniciens du support et de la production chez Stelogy Vente Indirecte pour garantir une qualité de service optimale et un traitement homogène des tickets incidents.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="mt-16 py-6 border-t border-slate-800/80 text-center text-xs text-slate-500 font-mono">
+    Portfolio BTS SIO SISR • Mohamed RAGUED • Supports Internes Stelogy Vente Indirecte
+  </footer>
+
+</body>
+</html>

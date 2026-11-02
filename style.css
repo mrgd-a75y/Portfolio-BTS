@@ -1,0 +1,504 @@
+/* ==========================================================================
+   STYLE.CSS - Portfolio BTS SIO SISR (Inspiré de l'identité Stelogy)
+   Auteur: Alternant Stelogy Vente Indirecte
+   ========================================================================== */
+
+/* --- Custom Variables & Palette --- */
+:root {
+  --color-night: #070b19;
+  --color-night-card: #0d1527;
+  --color-slate-950: #050811;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+  --color-slate-700: #334155;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+  --color-white: #ffffff;
+  
+  /* Stelogy Brand Accents */
+  --stelogy-yellow: #f59e0b;
+  --stelogy-yellow-hover: #d97706;
+  --stelogy-yellow-glow: rgba(245, 158, 11, 0.25);
+  --stelogy-blue: #0284c7;
+  --stelogy-navy: #0b132b;
+  --stelogy-cyan: #06b6d4;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-outfit: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* --- Base Resets & Layout --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-night);
+  color: var(--color-slate-300);
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-night);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-slate-800);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--stelogy-yellow);
+}
+
+/* Background Grid Overlay (High-Tech Telecom Effect) */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.8) 0%, transparent 80%);
+}
+
+.container-custom {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* --- Typography Helpers --- */
+.font-outfit {
+  font-family: var(--font-outfit);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* --- Section Headers --- */
+.section-badge-wrapper {
+  text-align: center;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--stelogy-yellow);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-outfit);
+  font-weight: 800;
+  font-size: 2.25rem;
+  color: var(--color-white);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 2.75rem;
+  }
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--color-slate-400);
+  margin-top: 0.75rem;
+  line-height: 1.6;
+}
+
+/* --- Glassmorphism Cards & Panels --- */
+.glass-card {
+  background: rgba(13, 21, 39, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+/* --- Stelogy Signature Buttons --- */
+.btn-primary-yellow {
+  background-color: var(--stelogy-yellow);
+  color: #070b19;
+  font-family: var(--font-sans);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--stelogy-yellow);
+}
+
+.btn-primary-yellow:hover {
+  background-color: #fbbf24;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px var(--stelogy-yellow-glow);
+}
+
+.btn-outline-slate {
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--color-white);
+  border: 1px solid var(--color-slate-700);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-slate:hover {
+  border-color: var(--stelogy-yellow);
+  color: var(--stelogy-yellow);
+  background: rgba(30, 41, 59, 0.8);
+  transform: translateY(-2px);
+}
+
+/* --- Navigation Links --- */
+.nav-link {
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+  color: var(--color-slate-300);
+  text-decoration: none;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.mobile-nav-link {
+  padding: 0.6rem 0.5rem;
+  border-radius: 0.375rem;
+  color: var(--color-slate-300);
+  text-decoration: none;
+}
+
+.mobile-nav-link:hover {
+  color: var(--stelogy-yellow);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Metric Cards (Hero) --- */
+.metric-card {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-value {
+  font-family: var(--font-outfit);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-white);
+  line-height: 1.1;
+}
+
+.metric-label {
+  font-size: 0.7rem;
+  color: var(--color-slate-400);
+  margin-top: 0.35rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* --- Feature Cards (Enterprise) --- */
+.feature-card {
+  background: rgba(13, 21, 39, 0.7);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  border-radius: 1rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.5);
+}
+
+.feature-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+/* --- Badges & Tags --- */
+.badge-accent-yellow {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--stelogy-yellow);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.25rem;
+  font-weight: 700;
+}
+
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.375rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.skill-tag {
+  background: rgba(30, 41, 59, 0.8);
+  color: var(--color-slate-300);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.375rem;
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+}
+
+.skill-pill {
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--color-slate-300);
+  border: 1px solid var(--color-slate-800);
+  padding: 0.3rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* --- Project Cards --- */
+.project-card {
+  background: rgba(13, 21, 39, 0.85);
+  border: 1px solid rgba(51, 65, 85, 0.7);
+  border-radius: 1rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.6), 0 0 20px -5px var(--stelogy-yellow-glow);
+}
+
+.project-card-header {
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.8);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+}
+
+/* Filter Buttons */
+.filter-btn {
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--color-slate-400);
+  border: 1px solid var(--color-slate-800);
+  padding: 0.55rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--color-white);
+  border-color: var(--color-slate-600);
+}
+
+.filter-btn.active {
+  background: var(--stelogy-yellow);
+  color: #070b19;
+  border-color: var(--stelogy-yellow);
+  box-shadow: 0 4px 12px var(--stelogy-yellow-glow);
+}
+
+/* --- Forms & Inputs --- */
+.form-input {
+  width: 100%;
+  background: rgba(10, 16, 31, 0.9);
+  border: 1px solid var(--color-slate-700);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: var(--color-white);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--stelogy-yellow);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+.social-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--color-slate-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-slate-300);
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.social-btn:hover {
+  border-color: var(--stelogy-yellow);
+  color: var(--stelogy-yellow);
+  transform: translateY(-2px);
+  background: rgba(30, 41, 59, 0.8);
+}
+
+/* --- Modal Stylings --- */
+#project-modal, #cv-modal {
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Print Styles (CV & Tableau de Synthèse PDF) --- */
+@media print {
+  @page {
+    size: landscape;
+    margin: 0.8cm;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Mode Impression du Tableau de Synthèse Officiel */
+  body.print-table-mode header,
+  body.print-table-mode footer,
+  body.print-table-mode #accueil,
+  body.print-table-mode #a-propos,
+  body.print-table-mode #stelogy,
+  body.print-table-mode #competences,
+  body.print-table-mode #certifications,
+  body.print-table-mode #projets,
+  body.print-table-mode #veille,
+  body.print-table-mode #contact,
+  body.print-table-mode #cv-modal,
+  body.print-table-mode .matrix-filter-btn,
+  body.print-table-mode #btn-print-table-pdf,
+  body.print-table-mode a[download] {
+    display: none !important;
+  }
+
+  body.print-table-mode #tableau-de-synthese {
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+    border: none !important;
+  }
+
+  body.print-table-mode #tableau-de-synthese .container-custom {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  body.print-table-mode #tableau-de-synthese .glass-card {
+    background: white !important;
+    color: black !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    padding: 0.5rem !important;
+  }
+
+  body.print-table-mode #tableau-de-synthese table {
+    color: black !important;
+    border-color: #94a3b8 !important;
+  }
+
+  body.print-table-mode #tableau-de-synthese th,
+  body.print-table-mode #tableau-de-synthese td {
+    color: black !important;
+    border-color: #94a3b8 !important;
+  }
+
+  body.print-table-mode #tableau-de-synthese span.text-white,
+  body.print-table-mode #tableau-de-synthese div.text-white {
+    color: black !important;
+  }
+
+  body.print-table-mode #tableau-de-synthese tr.bg-slate-900,
+  body.print-table-mode #tableau-de-synthese tr.bg-slate-900\/90,
+  body.print-table-mode #tableau-de-synthese tr.bg-slate-900\/80,
+  body.print-table-mode #tableau-de-synthese tr.bg-slate-850 {
+    background: #f1f5f9 !important;
+    color: black !important;
+  }
+
+  /* Mode Impression du CV */
+  body:not(.print-table-mode) header,
+  body:not(.print-table-mode) footer,
+  body:not(.print-table-mode) #accueil,
+  body:not(.print-table-mode) #a-propos,
+  body:not(.print-table-mode) #stelogy,
+  body:not(.print-table-mode) #competences,
+  body:not(.print-table-mode) #certifications,
+  body:not(.print-table-mode) #projets,
+  body:not(.print-table-mode) #tableau-de-synthese,
+  body:not(.print-table-mode) #veille,
+  body:not(.print-table-mode) #contact {
+    display: none !important;
+  }
+  body:not(.print-table-mode) #cv-modal {
+    position: static !important;
+    display: block !important;
+    background: white !important;
+  }
+  body:not(.print-table-mode) #cv-modal .glass-card {
+    border: none !important;
+    box-shadow: none !important;
+    color: black !important;
+  }
+}
