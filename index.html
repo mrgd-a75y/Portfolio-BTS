@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
@@ -42,7 +42,7 @@
   </script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="bg-night text-slate-100 antialiased selection:bg-stelogy-yellow selection:text-night">
 
@@ -61,7 +61,7 @@
       <!-- Brand Logo in Stelogy Style with official logo and direct link to website -->
       <a href="https://www.stelogy.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 shrink-0 group" title="Accéder au site officiel Stelogy (www.stelogy.com)">
         <img src="logo-stelogy-blanc.svg" alt="Logo Stelogy" class="h-8 sm:h-9 w-auto transition-transform duration-200 group-hover:scale-105">
-        <div class="hidden xl:flex flex-col border-l border-slate-700/80 pl-3">
+        <div class="hidden 2xl:flex flex-col border-l border-slate-700/80 pl-3">
           <span class="text-[10px] font-mono uppercase bg-stelogy-yellow/15 text-stelogy-yellow px-1.5 py-0.5 rounded border border-stelogy-yellow/30 font-bold tracking-wider inline-block w-fit">Vente Indirecte</span>
           <span class="text-[10px] tracking-widest text-slate-400 uppercase font-medium mt-0.5">BTS SIO SISR</span>
         </div>
@@ -364,6 +364,16 @@
 
             <div class="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-800">
               
+              <!-- Timeline Item 3 -->
+              <div class="relative">
+                <div class="absolute -left-6 top-1.5 w-3 h-3 rounded-full bg-slate-600 ring-4 ring-night"></div>
+                <span class="text-[11px] font-mono font-bold text-slate-400 uppercase tracking-wider">Objectif 2027 - 2028</span>
+                <h4 class="font-outfit font-bold text-base text-white mt-0.5">Licence Pro Administration et Sécurité des Réseaux</h4>
+                <p class="text-xs text-slate-400 mt-1">
+                  Projet de poursuite d'études en alternance post-BTS pour approfondir l'ingénierie des réseaux, la cybersécurité et les infrastructures cloud.
+                </p>
+              </div>
+
               <!-- Timeline Item 1 -->
               <div class="relative">
                 <div class="absolute -left-6 top-1.5 w-3 h-3 rounded-full bg-stelogy-yellow ring-4 ring-night"></div>
@@ -384,16 +394,6 @@
                 <h4 class="font-outfit font-bold text-base text-white mt-0.5">Baccalauréat Général (Spécialités NSI & SES)</h4>
                 <p class="text-xs text-slate-400 mt-1">
                   <strong>Lycée Dorian</strong> (Paris 11ème) • Spécialités Numérique et Sciences Informatiques (NSI) & Sciences Économiques et Sociales (SES).
-                </p>
-              </div>
-
-              <!-- Timeline Item 3 -->
-              <div class="relative">
-                <div class="absolute -left-6 top-1.5 w-3 h-3 rounded-full bg-slate-600 ring-4 ring-night"></div>
-                <span class="text-[11px] font-mono font-bold text-slate-400 uppercase tracking-wider">Objectif 2027 - 2028</span>
-                <h4 class="font-outfit font-bold text-base text-white mt-0.5">Licence Pro Administration et Sécurité des Réseaux</h4>
-                <p class="text-xs text-slate-400 mt-1">
-                  Projet de poursuite d'études en alternance post-BTS pour approfondir l'ingénierie des réseaux, la cybersécurité et les infrastructures cloud.
                 </p>
               </div>
 
@@ -670,12 +670,10 @@
                 n: 'Martial DELPUECH', r: 'Directeur BU Ventes Indirectes', c: [
                   { n: 'David BENAYOUN', r: 'Directeur des Ventes', c: [
                     { n: 'Valérie NARDON', r: 'Resp. Commercial – Île-de-France' },
-                    { n: 'Thierry IBANEZ', r: 'Resp. Commercial – PACA' },
                     { n: 'Adrien BOURDON', r: 'Resp. Commercial – Auvergne-Rhône-Alpes' },
                     { n: 'Bruno DURANT', r: 'Resp. Commercial – Ouest' }
                   ] },
-                  { n: 'Tiphany GUEHO', r: 'Responsable Marketing', c: [
-                    { n: 'Myriame GOUDJIL', r: 'Apprentie Marketing' },
+                  { n: 'Tiphany GUEHO', r: 'Responsable Marketing', gapAfter: 1, c: [
                     { n: 'Stéphie RANJOANINA', r: 'Chargée des partenariats et du marketing' }
                   ] },
                   { n: 'Sabrina BOUHADDA', r: 'Coordinatrice Ventes Indirectes' },
@@ -693,7 +691,7 @@
             }]
           };
 
-          var COL = 300, ROW = 62, X0 = 50, Y0 = 40, slot = 0, nodes = [], links = [];
+          var COL = 300, ROW = 66, X0 = 50, Y0 = 40, slot = 0, nodes = [], links = [];
           function layout(node, depth) {
             node.d = depth;
             node.x = X0 + depth * COL;
@@ -704,10 +702,13 @@
               node.y = Y0 + slot * ROW;
               slot++;
             }
+            if (node.gapAfter) {
+              slot += node.gapAfter;
+            }
             nodes.push(node);
           }
           layout(tree, 0);
-          var W = X0 + 4 * COL + 330, H = Y0 + slot * ROW;
+          var W = X0 + 4 * COL + 330, H = Y0 + slot * ROW + 40;
 
           function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
           var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Organigramme Stelogy Vente Indirecte">';
@@ -735,7 +736,7 @@
               s += '<rect x="-20" y="-13" width="40" height="26" rx="4" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
               s += '<g stroke="' + (n.me ? '#fef3c7' : '#cbd5e1') + '" stroke-width="2" stroke-linecap="round" fill="none"><path d="M-12,-4H12M8,-7L12,-4L8,-1M12,5H-12M-8,2L-12,5L-8,8"/></g>';
             }
-            var tx = isMgr ? 0 : 28, ta = isMgr ? 'middle' : 'start', ty = isMgr ? 40 : -3;
+            var tx = isMgr ? 0 : 28, ta = isMgr ? 'middle' : 'start', ty = isMgr ? 36 : -3;
             s += '<text x="' + tx + '" y="' + ty + '" text-anchor="' + ta + '" font-size="13" font-weight="700" fill="' + (n.me ? '#fbbf24' : '#ffffff') + '">' + esc(n.n) + '</text>';
             s += '<text x="' + tx + '" y="' + (ty + 15) + '" text-anchor="' + ta + '" font-size="11" fill="' + (n.me ? '#fde68a' : '#94a3b8') + '">' + esc(n.r) + '</text>';
             s += '</g>';
@@ -907,7 +908,7 @@
                   <i class="fa-solid fa-wifi mr-1"></i> TP-Link Omada
                 </span>
                 <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px] font-bold">
-                  <i class="fa-solid fa-circle-check mr-1"></i> Validée (2029)
+                  <i class="fa-solid fa-circle-check mr-1"></i> Validée en 2026
                 </span>
               </div>
               <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl mb-3 group-hover:scale-105 transition-transform">
@@ -949,7 +950,7 @@
                   <i class="fa-solid fa-network-wired mr-1"></i> TP-Link Omada
                 </span>
                 <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px] font-bold">
-                  <i class="fa-solid fa-circle-check mr-1"></i> Validée (2029)
+                  <i class="fa-solid fa-circle-check mr-1"></i> Validée en 2026
                 </span>
               </div>
               <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl mb-3 group-hover:scale-105 transition-transform">
@@ -1986,14 +1987,14 @@
           <div>
             <div class="flex justify-between text-white font-semibold">
               <span>TP-Link Omada OCNA Wireless</span>
-              <span class="text-emerald-400 font-mono">Valide 2029</span>
+              <span class="text-emerald-400 font-mono">Validée en 2026</span>
             </div>
             <p class="text-slate-400 text-[11px]">Vérification : CAB4CF1D5F7044F1 • TP-Link Systems Inc.</p>
           </div>
           <div class="pt-1.5 border-t border-slate-800/60">
             <div class="flex justify-between text-white font-semibold">
               <span>TP-Link Omada OCNA Routing & Switching</span>
-              <span class="text-emerald-400 font-mono">Valide 2029</span>
+              <span class="text-emerald-400 font-mono">Validée en 2026</span>
             </div>
             <p class="text-slate-400 text-[11px]">Vérification : 61DAC76B823F4BA0 • TP-Link Systems Inc.</p>
           </div>
