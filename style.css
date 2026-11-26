@@ -552,3 +552,16 @@ body {
 @media (min-width: 1024px) and (max-width: 1919px) {
   #navbar nav .nav-link { padding: 0.35rem 0.3rem; }
 }
+
+/* --- Mode grand ecran / presentation : toute la police et les espacements sont agrandis --- */
+@media (min-width: 1440px) { html { font-size: 112.5%; } }
+@media (min-width: 1800px) { html { font-size: 125%; } }
+@media (min-width: 2400px) { html { font-size: 150%; } }
+
+/* Petits textes definis en pixels : convertis en rem pour suivre l'agrandissement */
+@media (min-width: 1440px) {
+  .text-\[9px\]  { font-size: 0.65rem !important; }
+  .text-\[10px\] { font-size: 0.72rem !important; }
+  .text-\[11px\] { font-size: 0.8rem !important; }
+  .text-\[12px\] { font-size: 0.86rem !important; }
+}
