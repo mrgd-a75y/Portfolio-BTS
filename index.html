@@ -42,7 +42,7 @@
   </script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="bg-night text-slate-100 antialiased selection:bg-stelogy-yellow selection:text-night">
 
@@ -684,7 +684,7 @@
             }]
           };
 
-          var COL = 275, ROW = 80, X0 = 50, Y0 = 40, slot = 0, nodes = [], links = [];
+          var COL = 295, ROW = 80, X0 = 140, Y0 = 40, slot = 0, nodes = [], links = [];
           function layout(node, depth) {
             node.d = depth;
             node.x = X0 + depth * COL;
@@ -701,7 +701,7 @@
             nodes.push(node);
           }
           layout(tree, 0);
-          var W = X0 + 4 * COL + 360, H = Y0 + slot * ROW + 40;
+          var W = X0 + 4 * COL + 380, H = Y0 + slot * ROW + 40;
 
           function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
           var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Organigramme Stelogy Vente Indirecte">';
@@ -1145,6 +1145,48 @@
             </div>
           </div>
 
+          <!-- Certification CNIL 4 : L'Atelier RGPD Module 4 -->
+          <div class="glass-card p-6 rounded-2xl border border-slate-800 hover:border-stelogy-yellow/50 transition-all flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="badge-tag bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                  <i class="fa-solid fa-scale-balanced mr-1"></i> CNIL RGPD
+                </span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px] font-bold">
+                  <i class="fa-solid fa-circle-check mr-1"></i> Score : 87 %
+                </span>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center text-xl mb-3 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </div>
+              <h3 class="font-outfit font-bold text-lg text-white">Module 4 &ndash; Le DPO et les outils de la conformité</h3>
+              <p class="text-[11px] font-mono text-stelogy-yellow mb-3">L'Atelier RGPD • CNIL</p>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                Attestation officielle de la <strong>CNIL</strong> validant la maîtrise du rôle du <strong>DPO</strong> et des outils de conformité : registre des traitements, analyse d'impact (AIPD), notification de violations et gouvernance.
+              </p>
+              <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1 text-[11px] font-mono mb-4">
+                <div class="flex justify-between text-slate-400">
+                  <span>Organisme :</span>
+                  <span class="text-rose-400 font-bold">CNIL (Paris)</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                  <span>Obtenue le :</span>
+                  <span class="text-slate-200">02 Déc 2026</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <a href="Attestation_CNIL_RGPD_Module_4.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary-yellow text-xs font-bold py-2 px-3.5 rounded-lg flex items-center gap-1.5 shadow-md shadow-amber-500/10">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span>Voir l'attestation</span>
+              </a>
+              <a href="Attestation_CNIL_RGPD_Module_4.pdf" download="Attestation_CNIL_RGPD_Module_4.pdf" class="btn-outline-slate text-xs font-bold py-2 px-3 rounded-lg flex items-center gap-1" title="Télécharger le fichier PDF">
+                <i class="fa-solid fa-download text-stelogy-yellow"></i>
+                <span>PDF</span>
+              </a>
+            </div>
+          </div>
+
           <!-- Diplôme Baccalauréat Général (avec emplacement prévu pour le futur PDF) -->
           <div class="glass-card p-6 rounded-2xl border border-slate-800 hover:border-stelogy-yellow/50 transition-all flex flex-col justify-between group bg-gradient-to-b from-slate-900/60 to-slate-950">
             <div>
@@ -1197,15 +1239,15 @@
 
         <!-- Filter Controls -->
         <div class="flex flex-wrap items-center justify-center gap-2 mt-10">
-          <button class="filter-btn active" data-filter="all">Tous les projets (3)</button>
-          <button class="filter-btn" data-filter="stelogy">Stelogy Vente Indirecte (2)</button>
-          <button class="filter-btn" data-filter="perso">Projet Personnel (1)</button>
-          <button class="filter-btn" data-filter="reseau">Réseaux & Déploiement</button>
-          <button class="filter-btn" data-filter="supervision">Supervision & Sécurité</button>
+          <button class="filter-btn active" data-filter="all">Tous les projets (4)</button>
+          <button class="filter-btn" data-filter="stelogy">Stelogy Vente Indirecte (3)</button>
+          <button class="filter-btn" data-filter="ecole">École / ScholaNova (1)</button>
+          <button class="filter-btn" data-filter="reseau">Réseaux &amp; Déploiement</button>
+          <button class="filter-btn" data-filter="supervision">Supervision &amp; Systèmes</button>
         </div>
 
-        <!-- Projects Grid (3 Projets : 2 Stelogy Vente Indirecte + 1 Projet Personnel) -->
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
+        <!-- Projects Grid (4 Projets : 3 Stelogy + 1 École ScholaNova) -->
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10">
           
           <!-- Project 1: Déploiement & Industrialisation TP-Link OMADA (avec LLD) -->
           <div class="project-card border-2 border-stelogy-yellow/40 shadow-xl shadow-amber-500/5" data-category="stelogy reseau">
@@ -1215,23 +1257,22 @@
                   <i class="fa-solid fa-building mr-1"></i> Stelogy VI • Projet Phare
                 </span>
                 <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px] font-bold">
-                  <i class="fa-solid fa-file-signature mr-1"></i> CdC, LLD & 2 PPTX
+                  <i class="fa-solid fa-file-signature mr-1"></i> LLD &amp; 2 PPTX
                 </span>
               </div>
               <h3 class="font-outfit font-bold text-lg text-white mt-3 leading-snug">
-                Déploiement & Industrialisation TP-Link OMADA
+                Déploiement &amp; Industrialisation TP-Link OMADA
               </h3>
               <p class="text-[11px] font-mono text-stelogy-yellow mt-1">
-                Cahier des Charges • LLD • 2 Supports Internes PPTX
+                Dossier LLD • 2 Supports Internes PPTX
               </p>
             </div>
             <div class="p-6 flex flex-col justify-between flex-grow">
               <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                Cycle projet complet : cadrage du <strong>Cahier des Charges</strong>, rédaction du <strong>LLD</strong> et co-création de <strong>2 diaporamas PowerPoint internes</strong> (arbre de diagnostic FTTH & gestion routeur/LTE Omada) avec Christophe Leriche.
+                Cycle projet complet : rédaction du <strong>LLD</strong> (22 pages) et co-création de <strong>2 diaporamas PowerPoint internes</strong> (arbre de diagnostic FTTH &amp; gestion routeur/LTE Omada) avec Christophe Leriche.
               </p>
               <div class="space-y-4">
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="skill-tag text-emerald-400 border-emerald-500/40">Cahier des Charges</span>
                   <span class="skill-tag text-stelogy-yellow border-stelogy-yellow/40">LLD Architecture</span>
                   <span class="skill-tag text-orange-400 border-orange-500/40">2 Supports PPTX</span>
                   <span class="skill-tag">TP-Link Omada</span>
@@ -1239,20 +1280,14 @@
                   <span class="skill-tag">Secours 4G</span>
                 </div>
                 <div class="space-y-2 pt-2 border-t border-slate-800">
-                  <div class="grid grid-cols-2 gap-1.5">
+                  <div class="grid grid-cols-3 gap-1.5">
                     <button class="btn-project-details py-2 px-2 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-700 hover:border-stelogy-yellow text-slate-200 rounded-lg flex items-center justify-center gap-1 transition-all" data-project="1" title="Consulter la fiche E5 complète">
                       <i class="fa-solid fa-file-lines text-stelogy-yellow"></i>
                       <span>Fiche E5</span>
                     </button>
                     <a href="supports-omada.html" target="_blank" class="py-2 px-2 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-orange-500/40 hover:border-orange-400 text-orange-400 rounded-lg flex items-center justify-center gap-1 transition-all shadow-sm" title="Consulter les 2 supports internes PowerPoint">
                       <i class="fa-solid fa-file-powerpoint"></i>
-                      <span>2 PPTX Internes</span>
-                    </a>
-                  </div>
-                  <div class="grid grid-cols-2 gap-1.5">
-                    <a href="cdc-omada.html" target="_blank" class="py-2 px-2 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-emerald-500/40 hover:border-emerald-400 text-emerald-400 rounded-lg flex items-center justify-center gap-1 transition-all shadow-sm" title="Consulter le Cahier des Charges en ligne">
-                      <i class="fa-solid fa-clipboard-list"></i>
-                      <span>Lire CdC</span>
+                      <span>2 PPTX</span>
                     </a>
                     <a href="lld-omada.html" target="_blank" class="btn-primary-yellow py-2 px-2 text-[11px] font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-1 shadow-md shadow-amber-500/15" title="Consulter le document LLD complet en ligne">
                       <i class="fa-solid fa-book-open"></i>
@@ -1286,11 +1321,11 @@
                   <i class="fa-solid fa-building mr-1"></i> Stelogy VI
                 </span>
                 <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400 font-mono text-[10px] font-bold">
-                  <i class="fa-solid fa-file-pdf mr-1"></i> CdC & Doc Exploitation PDF
+                  <i class="fa-solid fa-file-pdf mr-1"></i> CdC &amp; Doc Exploitation PDF
                 </span>
               </div>
               <h3 class="font-outfit font-bold text-lg text-white mt-3 leading-snug">
-                Supervision Réseau & Monitoring Opérateur (Centreon 2)
+                Supervision Réseau &amp; Monitoring Opérateur (Centreon 2)
               </h3>
               <p class="text-[11px] font-mono text-cyan-400 mt-1">
                 Cahier des Charges (CdC) • Document d'Exploitation (Mode Opératoire)
@@ -1340,38 +1375,139 @@
             </div>
           </div>
 
-          <!-- Project 3: Projet Personnel - Système Réseau Boulangerie -->
-          <div class="project-card" data-category="perso reseau">
+          <!-- Project 3: Process Production Stelogy - Mise en Service Liens V.I. & Paramétrage Routeurs -->
+          <div class="project-card border-2 border-emerald-500/35 shadow-xl shadow-emerald-500/5" data-category="stelogy reseau">
             <div class="project-card-header bg-gradient-to-b from-slate-900 to-slate-950">
               <div class="flex items-center justify-between">
-                <span class="badge-tag bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">
-                  <i class="fa-solid fa-user-gear mr-1"></i> Projet Personnel
+                <span class="badge-tag bg-stelogy-yellow/15 text-stelogy-yellow border border-stelogy-yellow/30 font-bold">
+                  <i class="fa-solid fa-building mr-1"></i> Stelogy VI • Process Production
                 </span>
-                <span class="text-[11px] font-mono text-slate-400">Architecture TPE</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px] font-bold">
+                  <i class="fa-solid fa-layer-group mr-1"></i> 2 Process • PDF &amp; PPTX
+                </span>
               </div>
               <h3 class="font-outfit font-bold text-lg text-white mt-3 leading-snug">
-                Système Réseau d'une Boulangerie
+                Mise en Service Liens V.I. &amp; Paramétrage Routeurs
               </h3>
               <p class="text-[11px] font-mono text-emerald-400 mt-1">
-                VLANs Étanches • Encaissement TPE & Secours 4G
+                Liens 50% (ELO / Claris / CODEPI) • Configuration Routeur TP-Link
               </p>
             </div>
             <div class="p-6 flex flex-col justify-between flex-grow">
               <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                Étude et déploiement de l'infrastructure réseau d'un commerce de proximité : segmentation étanche par VLANs (TPE/caisses sécurisées, vidéosurveillance IP, Wi-Fi public isolé) et bascule automatique 4G LTE anti-coupure.
+                Regroupement de deux procédures opérationnelles complémentaires : selon la commande partenaire (<strong>lien seul</strong>, <strong>routeur seul</strong> ou <strong>lien suivi du routeur</strong>), mise en service du lien opérateur V.I. à 50% (Radius, VLAN, MTU, suivi revendeur) et paramétrage complet du routeur client.
               </p>
               <div class="space-y-4">
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="skill-tag">VLANs 802.1Q</span>
-                  <span class="skill-tag">Failover 4G LTE</span>
-                  <span class="skill-tag">TPE & Monétique</span>
-                  <span class="skill-tag">Wi-Fi Invité Isolé</span>
-                  <span class="skill-tag">VPN Gérant</span>
+                  <span class="skill-tag text-emerald-400 border-emerald-500/40">Liens V.I. 50%</span>
+                  <span class="skill-tag text-orange-400 border-orange-500/40">Routeur TP-Link</span>
+                  <span class="skill-tag">ELO / Claris / CODEPI</span>
+                  <span class="skill-tag">Radius / PPPoE / VLAN</span>
+                  <span class="skill-tag">SIP ALG / Ping / SNMP</span>
+                  <span class="skill-tag">Secours 4G</span>
                 </div>
-                <button class="btn-project-details w-full py-2.5 px-4 text-xs font-bold uppercase tracking-wider bg-slate-900 border border-slate-700 hover:border-stelogy-yellow text-slate-200 rounded-lg flex items-center justify-center gap-2 transition-all" data-project="3">
-                  <i class="fa-solid fa-file-lines text-stelogy-yellow"></i>
-                  <span>Fiche Descriptive E5</span>
-                </button>
+                <div class="space-y-2 pt-2 border-t border-slate-800">
+                  <button class="btn-project-details w-full py-2 px-3 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-700 hover:border-stelogy-yellow text-slate-200 rounded-lg flex items-center justify-center gap-1.5 transition-all" data-project="3" title="Consulter la fiche E5 complète et les étapes des 2 procédures">
+                    <i class="fa-solid fa-file-lines text-stelogy-yellow"></i>
+                    <span>Fiche E5 &amp; Détail des 2 Process</span>
+                  </button>
+                  <div class="pt-1 flex flex-col gap-1.5">
+                    <div class="p-2 rounded-lg bg-slate-900/60 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-[10px] font-mono font-bold text-slate-200 flex items-center gap-1.5">
+                        <i class="fa-solid fa-network-wired text-emerald-400"></i> 1. Mise en service Liens V.I. 50%
+                      </span>
+                      <div class="flex items-center gap-1">
+                        <a href="Process_Mise_en_Service_Lien_VI_Stelogy.pdf" target="_blank" rel="noopener noreferrer" class="py-1 px-2 text-[10px] font-mono font-bold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 rounded flex items-center gap-1 transition-all" title="Ouvrir la procédure Liens V.I. 50% en PDF (34 pages)">
+                          <i class="fa-solid fa-file-pdf"></i> Ouvrir PDF
+                        </a>
+                        <a href="Process_Mise_en_Service_Lien_VI_Stelogy.pdf" download class="py-1 px-2 text-[10px] font-mono font-bold bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 rounded flex items-center gap-1 transition-all" title="Télécharger le PDF Liens V.I. 50%">
+                          <i class="fa-solid fa-download"></i>
+                        </a>
+                        <a href="Process_Mise_en_Service_Lien_VI_Stelogy.pptx" download class="py-1 px-2 text-[10px] font-mono font-bold bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/30 rounded flex items-center gap-1 transition-all" title="Télécharger / ouvrir la présentation PowerPoint (.pptx)">
+                          <i class="fa-solid fa-file-powerpoint"></i> PPTX
+                        </a>
+                      </div>
+                    </div>
+                    <div class="p-2 rounded-lg bg-slate-900/60 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-[10px] font-mono font-bold text-slate-200 flex items-center gap-1.5">
+                        <i class="fa-solid fa-sliders text-orange-400"></i> 2. Paramétrage Routeur TP-Link
+                      </span>
+                      <div class="flex items-center gap-1">
+                        <a href="Process_Parametrage_Routeur_TPLink_ER706W_Stelogy.pdf" target="_blank" rel="noopener noreferrer" class="py-1 px-2 text-[10px] font-mono font-bold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 rounded flex items-center gap-1 transition-all" title="Ouvrir la procédure Routeur TP-Link en PDF (60 pages)">
+                          <i class="fa-solid fa-file-pdf"></i> Ouvrir PDF
+                        </a>
+                        <a href="Process_Parametrage_Routeur_TPLink_ER706W_Stelogy.pdf" download class="py-1 px-2 text-[10px] font-mono font-bold bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 rounded flex items-center gap-1 transition-all" title="Télécharger le PDF Routeur TP-Link">
+                          <i class="fa-solid fa-download"></i>
+                        </a>
+                        <a href="Process_Parametrage_Routeur_TPLink_ER706W_Stelogy.pptx" download class="py-1 px-2 text-[10px] font-mono font-bold bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/30 rounded flex items-center gap-1 transition-all" title="Télécharger / ouvrir la présentation PowerPoint (.pptx)">
+                          <i class="fa-solid fa-file-powerpoint"></i> PPTX
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: TP École - Installation & Configuration Linux Debian 12 (VMware) -->
+          <div class="project-card border-2 border-indigo-500/30 shadow-xl shadow-indigo-500/5" data-category="ecole supervision">
+            <div class="project-card-header bg-gradient-to-b from-slate-900 to-slate-950">
+              <div class="flex items-center justify-between">
+                <span class="badge-tag bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 font-bold">
+                  <i class="fa-solid fa-graduation-cap mr-1"></i> ScholaNova • TP École
+                </span>
+                <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 font-mono text-[10px] font-bold">
+                  <i class="fa-brands fa-linux mr-1"></i> PDF &amp; Word
+                </span>
+              </div>
+              <h3 class="font-outfit font-bold text-lg text-white mt-3 leading-snug">
+                Déploiement &amp; Configuration Linux Debian 12 (VMware)
+              </h3>
+              <p class="text-[11px] font-mono text-indigo-400 mt-1">
+                VMware Workstation • Partitionnement LVM • Recette CLI
+              </p>
+            </div>
+            <div class="p-6 flex flex-col justify-between flex-grow">
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                Installation complète de <strong>Debian 12</strong> sous VMware Workstation (4 vCPU, 4 Go RAM, 100 Go LVM, UEFI, NAT), nommage strict (<code>ragued</code> / <code>mohamed</code>) et recette système/réseau en ligne de commande.
+              </p>
+              <div class="space-y-4">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="skill-tag text-indigo-300 border-indigo-500/40">Debian 12</span>
+                  <span class="skill-tag">VMware Pro</span>
+                  <span class="skill-tag">LVM / UEFI</span>
+                  <span class="skill-tag">NAT &amp; DHCP</span>
+                  <span class="skill-tag">CLI Linux</span>
+                </div>
+                <div class="space-y-2 pt-2 border-t border-slate-800">
+                  <button class="btn-project-details w-full py-2 px-3 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-700 hover:border-stelogy-yellow text-slate-200 rounded-lg flex items-center justify-center gap-1.5 transition-all" data-project="4" title="Consulter la fiche E5 complète et les commandes de recette">
+                    <i class="fa-solid fa-file-lines text-stelogy-yellow"></i>
+                    <span>Fiche E5 &amp; Recette</span>
+                  </button>
+                  <div class="pt-1 flex flex-col gap-1">
+                    <div class="grid grid-cols-2 gap-1">
+                      <a href="TP_Linux_Debian_Compte_Rendu_Mohamed_RAGUED.pdf" download class="py-1.5 px-2 text-[10px] font-mono font-bold text-slate-200 hover:text-white bg-slate-900/60 hover:bg-slate-900 border border-indigo-500/40 rounded-lg flex items-center justify-between transition-all" title="Télécharger le Compte-Rendu illustré en PDF">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-file-pdf text-red-400"></i> CR TP</span>
+                        <span class="text-indigo-300 font-normal">.pdf</span>
+                      </a>
+                      <a href="TP_Linux_Debian_Compte_Rendu_Mohamed_RAGUED.docx" download class="py-1.5 px-2 text-[10px] font-mono font-bold text-slate-200 hover:text-white bg-slate-900/60 hover:bg-slate-900 border border-slate-800 rounded-lg flex items-center justify-between transition-all" title="Télécharger le Compte-Rendu illustré en Word">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-file-word text-blue-400"></i> CR TP</span>
+                        <span class="text-slate-400 font-normal">.docx</span>
+                      </a>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1">
+                      <a href="TP_Linux_Debian_Consignes.pdf" download class="py-1.5 px-2 text-[10px] font-mono font-bold text-slate-300 hover:text-white bg-slate-900/60 hover:bg-slate-900 border border-slate-800 rounded-lg flex items-center justify-between transition-all" title="Télécharger les consignes du TP en PDF">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-file-pdf text-red-400"></i> Consignes</span>
+                        <span class="text-slate-400 font-normal">.pdf</span>
+                      </a>
+                      <a href="TP_Linux_Debian_Consignes.docx" download class="py-1.5 px-2 text-[10px] font-mono font-bold text-slate-300 hover:text-white bg-slate-900/60 hover:bg-slate-900 border border-slate-800 rounded-lg flex items-center justify-between transition-all" title="Télécharger les consignes du TP en Word">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-file-word text-blue-400"></i> Consignes</span>
+                        <span class="text-slate-400 font-normal">.docx</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1434,13 +1570,13 @@
           <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6">
             <div class="flex flex-wrap items-center gap-2">
               <button class="matrix-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-stelogy-yellow text-night shadow-md shadow-amber-500/20" data-filter="all">
-                Toutes les Réalisations (11)
+                Toutes les Réalisations (30)
               </button>
               <button class="matrix-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-stelogy-yellow" data-filter="entreprise">
-                <i class="fa-solid fa-building text-stelogy-yellow mr-1"></i> Stelogy Vente Indirecte (6)
+                <i class="fa-solid fa-building text-stelogy-yellow mr-1"></i> Stelogy Vente Indirecte (13)
               </button>
               <button class="matrix-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400" data-filter="ecole">
-                <i class="fa-solid fa-graduation-cap text-cyan-400 mr-1"></i> ScholaNova (5)
+                <i class="fa-solid fa-graduation-cap text-cyan-400 mr-1"></i> ScholaNova (17)
               </button>
             </div>
 
@@ -1842,6 +1978,68 @@
                   <td class="p-3 text-center text-slate-600">-</td>
                 </tr>
 
+                <!-- Réalisation 15 : Déploiement & Configuration Linux Debian 12 (VMware Workstation) -->
+                <tr class="hover:bg-slate-900/60 transition-colors matrix-row" data-category="ecole">
+                  <td class="p-3.5 border-r border-slate-800">
+                    <div class="font-bold text-white text-xs">Déploiement &amp; Configuration Linux Debian 12 (VMware Workstation)</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Installation Debian 12 (UEFI, partitionnement LVM, réseau NAT/DHCP) sous VMware Pro, environnement Xfce et recette CLI (lscpu, lsblk, ip)</div>
+                    <span class="inline-block mt-1 text-[10px] font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2 py-0.5 rounded">TP Système Linux • ScholaNova</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center font-mono text-[11px] text-slate-300">
+                    29/10/2026
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-sm shadow-sm" title="Compétence validée : Gérer le patrimoine informatique">✓</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-sm shadow-sm" title="Compétence validée : Mettre à disposition des utilisateurs un service informatique">✓</span>
+                  </td>
+                  <td class="p-3 text-center text-slate-600">-</td>
+                </tr>
+
+                <!-- Réalisation 16 : Certification Cisco Introduction à la cybersécurité -->
+                <tr class="hover:bg-slate-900/60 transition-colors matrix-row" data-category="ecole">
+                  <td class="p-3.5 border-r border-slate-800">
+                    <div class="font-bold text-white text-xs">Certification Cisco Networking Academy : Introduction à la cybersécurité</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Validation des fondamentaux de la cybersécurité, protection des terminaux/réseaux et bonnes pratiques défensives (Cert ID : c59695eb-a946-453a-9f18-7ecacac4a2ee)</div>
+                    <span class="inline-block mt-1 text-[10px] font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2 py-0.5 rounded">Certification Cybersécurité • Cisco NetAcad</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center font-mono text-[11px] text-slate-300">
+                    26/11/2026
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 text-center">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-sm shadow-sm" title="Compétence validée : Organiser son développement professionnel">✓</span>
+                  </td>
+                </tr>
+
+                <!-- Réalisation 17 : Certifications CNIL L'Atelier RGPD Modules 1 à 4 -->
+                <tr class="hover:bg-slate-900/60 transition-colors matrix-row" data-category="ecole">
+                  <td class="p-3.5 border-r border-slate-800">
+                    <div class="font-bold text-white text-xs">Certifications CNIL – L'Atelier RGPD (Modules 1, 2, 3 &amp; 4 : 93 %, 80 %, 90 %, 87 %)</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Maîtrise du RGPD, principes clés de protection des données, responsabilités des acteurs, rôle du DPO et outils de conformité (registre, AIPD)</div>
+                    <span class="inline-block mt-1 text-[10px] font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2 py-0.5 rounded">Conformité RGPD • CNIL</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center font-mono text-[11px] text-slate-300">
+                    01/12/26 au 02/12/26
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 text-center">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-sm shadow-sm" title="Compétence validée : Organiser son développement professionnel">✓</span>
+                  </td>
+                </tr>
+
                 <!-- SECTION 2: ENTREPRISE 1ERE ANNEE / STELOGY -->
                 <tr class="bg-slate-900/90 border-t-2 border-b border-stelogy-yellow/30 font-bold matrix-section-header" data-category="entreprise">
                   <td colspan="8" class="p-3 text-stelogy-yellow uppercase tracking-wider text-[11px] flex items-center gap-2">
@@ -1991,22 +2189,11 @@
                   <td class="p-3 text-center text-slate-600">-</td>
                 </tr>
 
-                <!-- SECTION 3: ENTREPRISE 2EME ANNEE -->
-                <tr class="bg-slate-900/90 border-t-2 border-b border-purple-500/30 font-bold matrix-section-header" data-category="entreprise">
-                  <td colspan="8" class="p-3 text-purple-400 uppercase tracking-wider text-[11px] flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                      <i class="fa-solid fa-clock-rotate-left text-sm"></i>
-                      <span>Réalisations en milieu professionnel en cours de seconde année (Stelogy Vente Indirecte)</span>
-                    </div>
-                    <span class="text-[10px] text-slate-400 font-mono italic">Session 2026 - 2027</span>
-                  </td>
-                </tr>
-
                 <tr class="hover:bg-slate-900/60 transition-colors matrix-row" data-category="entreprise">
                   <td class="p-3.5 border-r border-slate-800">
-                    <div class="font-bold text-white text-xs">Projet TP-Link Omada Cloud : LLD, Cahier des Charges &amp; Supports Internes</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">Architecture SDN multi-clients, spécifications techniques, arbre de diagnostic FTTH et guide support routeurs</div>
-                    <span class="inline-block mt-1 text-[10px] font-mono text-purple-400 bg-purple-950/50 border border-purple-800/60 px-2 py-0.5 rounded">Stelogy Vente Indirecte • Projet E5</span>
+                    <div class="font-bold text-white text-xs">Projet TP-Link Omada Cloud : Dossier LLD &amp; Supports Internes</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Architecture SDN multi-clients, spécifications LLD (22 pages), arbre de diagnostic FTTH et guide support routeurs</div>
+                    <span class="inline-block mt-1 text-[10px] font-mono text-stelogy-yellow bg-amber-950/50 border border-amber-800/60 px-2 py-0.5 rounded">Stelogy Vente Indirecte • Projet E5</span>
                   </td>
                   <td class="p-3 border-r border-slate-800 text-center font-mono text-[11px] text-slate-300">
                     2026
@@ -2028,11 +2215,11 @@
                 <tr class="hover:bg-slate-900/60 transition-colors matrix-row" data-category="entreprise">
                   <td class="p-3.5 border-r border-slate-800">
                     <div class="font-bold text-white text-xs">Certifications TP-Link Omada OCNA (Wireless &amp; Routing &amp; Switching)</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">Obtention des 2 certifications constructeur officielles TP-Link Omada (ID : CAB4CF1D5F7044F1 &amp; 61DAC76B823F4BA0)</div>
-                    <span class="inline-block mt-1 text-[10px] font-mono text-purple-400 bg-purple-950/50 border border-purple-800/60 px-2 py-0.5 rounded">Stelogy Vente Indirecte • Certification</span>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Obtention des 2 certifications constructeur TP-Link Omada : OCNA Wireless (09/06/2026, ID CAB4CF1D5F7044F1) et Routing &amp; Switching (10/06/2026, ID 61DAC76B823F4BA0)</div>
+                    <span class="inline-block mt-1 text-[10px] font-mono text-stelogy-yellow bg-amber-950/50 border border-amber-800/60 px-2 py-0.5 rounded">Stelogy Vente Indirecte • Certification</span>
                   </td>
                   <td class="p-3 border-r border-slate-800 text-center font-mono text-[11px] text-slate-300">
-                    Juin 2026
+                    09/06/26 au 10/06/26
                   </td>
                   <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
                   <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
@@ -2044,6 +2231,98 @@
                   </td>
                 </tr>
 
+                <tr class="hover:bg-slate-900/60 transition-colors matrix-row" data-category="entreprise">
+                  <td class="p-3.5 border-r border-slate-800">
+                    <div class="font-bold text-white text-xs">Process Production : Mise en Service Liens V.I. 50% &amp; Paramétrage Routeurs TP-Link</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Provisioning liens 50% (ELO, Claris, CODEPI Radius Universel, Zoho, SharePoint) suivi du paramétrage routeurs TP-Link (WAN/LAN, Wi-Fi, SIP ALG, Ping WAN, SNMP, HTTPS &amp; 4G)</div>
+                    <span class="inline-block mt-1 text-[10px] font-mono text-stelogy-yellow bg-amber-950/50 border border-amber-800/60 px-2 py-0.5 rounded">Stelogy Vente Indirecte • Projet E5</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center font-mono text-[11px] text-slate-300">
+                    2026
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-sm shadow-sm" title="Compétence validée : Gérer le patrimoine informatique">✓</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-sm shadow-sm" title="Compétence validée : Répondre aux incidents et aux demandes d'assistance">✓</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-sm shadow-sm" title="Compétence validée : Mettre à disposition des utilisateurs un service informatique">✓</span>
+                  </td>
+                  <td class="p-3 text-center text-slate-600">-</td>
+                </tr>
+
+                <!-- SECTION 3: ENTREPRISE 2EME ANNEE -->
+                <tr class="bg-slate-900/90 border-t-2 border-b border-purple-500/30 font-bold matrix-section-header" data-category="entreprise">
+                  <td colspan="8" class="p-3 text-purple-400 uppercase tracking-wider text-[11px] flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <i class="fa-solid fa-clock-rotate-left text-sm"></i>
+                      <span>Réalisations en milieu professionnel en cours de seconde année (Stelogy Vente Indirecte)</span>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-mono italic">Session 2026 - 2027</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-slate-900/60 transition-colors matrix-row" data-category="entreprise">
+                  <td class="p-3.5 border-r border-slate-800">
+                    <div class="font-bold text-white text-xs">Accompagnement au déploiement d'une solution Centrex avec un partenaire</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Appui technique et coordination avec un partenaire revendeur pour la mise en service d'une téléphonie IP hébergée Centrex (paramétrage des accès, tests d'appels et recette)</div>
+                    <span class="inline-block mt-1 text-[10px] font-mono text-purple-400 bg-purple-950/50 border border-purple-800/60 px-2 py-0.5 rounded">Stelogy Vente Indirecte • Déploiement Télécom</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center font-mono text-[11px] text-slate-300">
+                    2026 - 2027
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-sm shadow-sm" title="Compétence validée : Gérer le patrimoine informatique">✓</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-sm shadow-sm" title="Compétence validée : Mettre à disposition des utilisateurs un service informatique">✓</span>
+                  </td>
+                  <td class="p-3 text-center text-slate-600">-</td>
+                </tr>
+
+                <tr class="hover:bg-slate-900/60 transition-colors matrix-row" data-category="entreprise">
+                  <td class="p-3.5 border-r border-slate-800">
+                    <div class="font-bold text-white text-xs">Prise en charge et résolution de tickets support sur Centrex &amp; Trunk SIP</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Traitement des incidents partenaires sur la téléphonie hébergée Centrex et les liens Trunk SIP (enregistrements SIP, routage d'appels entrants/sortants, QoS et escalade N2)</div>
+                    <span class="inline-block mt-1 text-[10px] font-mono text-purple-400 bg-purple-950/50 border border-purple-800/60 px-2 py-0.5 rounded">Stelogy Vente Indirecte • Support Télécom</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center font-mono text-[11px] text-slate-300">
+                    2026 - 2027
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-sm shadow-sm" title="Compétence validée : Répondre aux incidents et aux demandes d'assistance">✓</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 text-center text-slate-600">-</td>
+                </tr>
+
+                <tr class="hover:bg-slate-900/60 transition-colors matrix-row" data-category="entreprise">
+                  <td class="p-3.5 border-r border-slate-800">
+                    <div class="font-bold text-white text-xs">Participation à une formation interne sur l'architecture &amp; l'exploitation Centrex</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Session technique animée par le manager : fonctionnement du Centrex cloud, provisioning des utilisateurs et SDA, flux SIP et méthodologie de diagnostic</div>
+                    <span class="inline-block mt-1 text-[10px] font-mono text-purple-400 bg-purple-950/50 border border-purple-800/60 px-2 py-0.5 rounded">Stelogy Vente Indirecte • Formation Interne</span>
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center font-mono text-[11px] text-slate-300">
+                    2026 - 2027
+                  </td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 border-r border-slate-800 text-center text-slate-600">-</td>
+                  <td class="p-3 text-center">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-sm shadow-sm" title="Compétence validée : Organiser son développement professionnel">✓</span>
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -2061,18 +2340,18 @@
       </div>
     </section>
     <!-- ========================================================================= -->
-    <!-- 7. VEILLE TECHNOLOGIQUE SISR                                            -->
+    <!-- 7. VEILLE TECHNOLOGIQUE SISR : WI-FI & WI-FI 7                           -->
     <!-- ========================================================================= -->
     <section id="veille" class="py-20 relative">
       <div class="container-custom">
         
         <div class="section-badge-wrapper">
-          <span class="section-badge">Veille Technologique & Réglementaire</span>
+          <span class="section-badge">Veille Technologique SISR • Thème Unique</span>
           <h2 class="section-title">
-            Veille <span class="text-stelogy-yellow">Technologique</span>
+            Veille <span class="text-stelogy-yellow">Wi-Fi &amp; Wi-Fi 7</span>
           </h2>
           <p class="section-subtitle">
-            Méthodologie de veille active, curation de sources et analyse des évolutions clés dans les réseaux et télécoms d'entreprise.
+            Suivi approfondi de l'évolution des réseaux sans-fil d'entreprise : des fondamentaux radio et du pilotage SDN jusqu'à la norme IEEE 802.11be (Wi-Fi 7) et ses impacts sur les infrastructures filaires.
           </p>
         </div>
 
@@ -2080,110 +2359,183 @@
         <div class="glass-card p-6 sm:p-8 rounded-2xl border border-slate-800 mt-12">
           <h3 class="font-outfit font-bold text-lg text-white mb-4 flex items-center gap-2">
             <i class="fa-solid fa-satellite-dish text-stelogy-yellow"></i>
-            Méthodologie & Outils de Veille Utilisés
+            Méthodologie &amp; Sources de Veille (Réseaux Sans-Fil)
           </h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
             <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
               <span class="text-stelogy-yellow font-bold uppercase block mb-1">Agrégateurs RSS</span>
-              <p class="text-slate-400">Feedly & Inoreader avec flux classés par thématiques (Wi-Fi 7, Réseaux d'entreprise, Télécoms).</p>
+              <p class="text-slate-400">Feedly &amp; Inoreader avec flux dédiés aux normes IEEE 802.11, au Wi-Fi 6E/7 et aux bornes managées.</p>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
               <span class="text-cyan-400 font-bold uppercase block mb-1">Sources Officielles</span>
-              <p class="text-slate-400">Wi-Fi Alliance, IEEE 802.11 WG, ARCEP (spectre 6 GHz), ANSSI (CERT-FR), constructeurs.</p>
+              <p class="text-slate-400">Wi-Fi Alliance (Wi-Fi CERTIFIED 7), IEEE 802.11 Working Group, ARCEP &amp; ANFR (bande 6 GHz en France).</p>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-              <span class="text-purple-400 font-bold uppercase block mb-1">Médias Spécialisés</span>
-              <p class="text-slate-400">LeMagIT, ZDNet France, IT Connect, Next INpact, ChannelNews.</p>
+              <span class="text-purple-400 font-bold uppercase block mb-1">Médias &amp; Constructeurs</span>
+              <p class="text-slate-400">IT-Connect, LeMagIT, ZDNet France, notes techniques TP-Link Omada &amp; documentations réseau.</p>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-              <span class="text-emerald-400 font-bold uppercase block mb-1">Communautés Pro</span>
-              <p class="text-slate-400">Reddit (r/sysadmin, r/networking), forums d'opérateurs et webinaires télécoms.</p>
+              <span class="text-emerald-400 font-bold uppercase block mb-1">Veille Appliquée</span>
+              <p class="text-slate-400">Mise en pratique directe avec ma certification <strong>OCNA Wireless</strong> (09/06/2026) et le support client.</p>
             </div>
           </div>
         </div>
 
-        <!-- 2 Main Veille Topics -->
+        <!-- 2 Complementary Cards: Wi-Fi Fundamentals + Wi-Fi 7 Deep Dive -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
           
-          <!-- Sujet 1: Le Wi-Fi 7 (IEEE 802.11be) -->
-          <div class="glass-card p-8 rounded-2xl border border-slate-800 hover:border-stelogy-yellow/40 transition-all flex flex-col justify-between">
+          <!-- Axe 1: Le Wi-Fi d'entreprise & évolution (Wi-Fi 4 -> Wi-Fi 6E) -->
+          <div class="glass-card p-8 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="badge-tag bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-bold">
-                  <i class="fa-solid fa-wifi mr-1"></i> Sujet Phare • Wi-Fi 7
+                  <i class="fa-solid fa-signal mr-1"></i> Axe 1 • Évolution Wi-Fi
+                </span>
+                <span class="text-xs font-mono text-cyan-400">2.4 / 5 / 6 GHz • 802.11ax</span>
+              </div>
+              <h3 class="font-outfit font-bold text-2xl text-white mb-3">
+                Le Wi-Fi en entreprise : architecture radio, roaming et montée en gamme vers le Wi-Fi 6 / 6E
+              </h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                <strong>Problématique :</strong> Comment les standards sans-fil ont-ils évolué du Wi-Fi 4/5 au Wi-Fi 6/6E pour répondre à la congestion radio, densifier les connexions et garantir la sécurité des réseaux professionnels ?
+              </p>
+              
+              <div class="space-y-3 text-xs text-slate-400 border-t border-slate-800 pt-4">
+                <div class="p-3 rounded-lg bg-slate-900/60">
+                  <span class="text-white font-semibold flex items-center gap-1.5 mb-1">
+                    <i class="fa-solid fa-tower-broadcast text-cyan-400 text-[11px]"></i>
+                    <span>1. Bandes radio, Roaming &amp; Pilotage SDN :</span>
+                  </span> 
+                  Coexistence <strong>2,4 GHz</strong> (portée, 3 canaux non chevauchants), <strong>5 GHz</strong> (canaux DFS) et <strong>6 GHz</strong> (spectre propre depuis le Wi-Fi 6E), itinérance rapide <strong>802.11k/v/r</strong> et contrôleur centralisé (TP-Link Omada).
+                </div>
+                <div class="p-3 rounded-lg bg-slate-900/60">
+                  <span class="text-white font-semibold flex items-center gap-1.5 mb-1">
+                    <i class="fa-solid fa-shield-halved text-emerald-400 text-[11px]"></i>
+                    <span>2. Efficacité spectrale &amp; Sécurité WLAN :</span>
+                  </span> 
+                  Apport de l'<strong>OFDMA</strong>, du <strong>MU-MIMO</strong> et du <em>BSS Coloring</em> (Wi-Fi 6), segmentation VLAN par SSID, portails captifs et transition obligatoire vers <strong>WPA3-Enterprise / 802.1X</strong>.
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-cyan-400 font-semibold"><i class="fa-solid fa-certificate mr-1"></i> Socle OCNA Wireless (09/06/2026)</span>
+              <button class="btn-read-veille text-stelogy-yellow hover:text-white underline text-xs font-bold" data-veille="1">Synthèse Fondamentaux Wi-Fi</button>
+            </div>
+          </div>
+
+          <!-- Axe 2: Le Wi-Fi 7 (IEEE 802.11be EHT) -->
+          <div class="glass-card p-8 rounded-2xl border-2 border-stelogy-yellow/35 hover:border-stelogy-yellow/70 transition-all flex flex-col justify-between shadow-xl shadow-amber-500/5">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="badge-tag bg-stelogy-yellow/15 text-stelogy-yellow border border-stelogy-yellow/30 font-bold">
+                  <i class="fa-solid fa-wifi mr-1"></i> Axe 2 • Sujet Phare Wi-Fi 7
                 </span>
                 <span class="text-xs font-mono text-emerald-400">IEEE 802.11be (EHT)</span>
               </div>
               <h3 class="font-outfit font-bold text-2xl text-white mb-3">
-                Le Wi-Fi 7 (802.11be) : La révolution du sans-fil haute densité & très haut débit
+                Le Wi-Fi 7 (802.11be) : la rupture très haut débit, latence déterministe &amp; impacts filaires
               </h3>
               <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                <strong>Problématique :</strong> Face à la saturation spectrale, à la multiplication des terminaux IoT et aux exigences des applications critiques (latence ultra-faible, vidéo 8K, voix temps réel), comment la norme <strong>Wi-Fi 7 (Extremely High Throughput)</strong> redéfinit-elle les réseaux sans-fil d'entreprise ?
+                <strong>Problématique :</strong> Certifié par la Wi-Fi Alliance en janvier 2024 et largement adopté en 2025–2026, comment le <strong>Wi-Fi 7 (Extremely High Throughput)</strong> transforme-t-il les réseaux sans-fil et redimensionne-t-il l'infrastructure filaire ?
               </p>
               
               <div class="space-y-3 text-xs text-slate-400 border-t border-slate-800 pt-4">
                 <div class="p-3 rounded-lg bg-slate-900/60">
                   <span class="text-white font-semibold flex items-center gap-1.5 mb-1">
                     <i class="fa-solid fa-bolt text-stelogy-yellow text-[11px]"></i>
-                    <span>1. Technologie MLO (Multi-Link Operation) :</span>
+                    <span>1. Multi-Link Operation (MLO), Multi-RU &amp; Puncturing :</span>
                   </span> 
-                  Agrégation simultanée des bandes 2.4 GHz, 5 GHz et 6 GHz pour une latence déterministe sous les 5 ms et une résilience anti-coupure inédite.
+                  Agrégation simultanée des bandes (<strong>2,4 + 5 + 6 GHz</strong>) pour passer sous les 5 ms de latence avec basculement anti-coupure et contournement sélectif des interférences (<em>Preamble Puncturing</em>).
                 </div>
                 <div class="p-3 rounded-lg bg-slate-900/60">
                   <span class="text-white font-semibold flex items-center gap-1.5 mb-1">
                     <i class="fa-solid fa-gauge-high text-cyan-400 text-[11px]"></i>
-                    <span>2. Débits jusqu'à 46 Gbit/s, Canaux 320 MHz & 4K-QAM :</span>
+                    <span>2. Canaux 320 MHz, 4K-QAM &amp; Switchs Multi-Gig :</span>
                   </span> 
-                  Largeur de bande doublée, modulation 4096-QAM (+20% d'efficacité) et impact sur le réseau filaire (switchs multi-gigabit 2.5G/10G et PoE++ 802.3bt).
+                  Débits théoriques jusqu'à <strong>46 Gbit/s</strong> (<em>4096-QAM</em>, canaux 320 MHz en 6 GHz), imposant des liaisons montantes <strong>2.5G / 10GBASE-T</strong>, du <strong>PoE+ / PoE++ (802.3bt)</strong> et du câblage <strong>Cat 6A</strong>.
                 </div>
               </div>
             </div>
 
             <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
-              <span class="text-stelogy-yellow font-semibold"><i class="fa-solid fa-certificate mr-1"></i> En lien avec ma certif OCNA Wireless</span>
-              <button class="btn-read-veille text-slate-400 hover:text-white underline text-xs font-bold" data-veille="1">Consulter la synthèse & articles</button>
-            </div>
-          </div>
-
-          <!-- Sujet 2: Sécurisation VoIP & Téléphonie IP -->
-          <div class="glass-card p-8 rounded-2xl border border-slate-800 hover:border-stelogy-yellow/40 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="badge-tag bg-stelogy-yellow/15 text-stelogy-yellow border border-stelogy-yellow/30">
-                  Sujet Majeur 2 (Lien Stelogy)
-                </span>
-                <span class="text-xs font-mono text-slate-400">Téléphonie & Cybersécurité</span>
-              </div>
-              <h3 class="font-outfit font-bold text-2xl text-white mb-3">
-                La sécurisation des flux VoIP et la prévention contre la fraude au Trunk SIP
-              </h3>
-              <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                <strong>Problématique :</strong> Face à la recrudescence des piratages de standards téléphoniques (<em>Toll Fraud</em>, usurpation d'identité CLI, attaques par force brute SIP), comment les opérateurs et entreprises protègent-ils leurs communications ?
-              </p>
-              
-              <div class="space-y-3 text-xs text-slate-400 border-t border-slate-800 pt-4">
-                <div class="p-3 rounded-lg bg-slate-900/60">
-                  <span class="text-white font-semibold">1. Rôle central du SBC (Session Border Controller) :</span> 
-                  Filtrage strict des requêtes SIP INVITE, limitation du taux d'appels (Rate Limiting), chiffrement TLS des signalisations et SRTP de la voix.
-                </div>
-                <div class="p-3 rounded-lg bg-slate-900/60">
-                  <span class="text-white font-semibold">2. Détection d'anomalies de consommation :</span> 
-                  Seuils de blocage automatique sur les destinations internationales à risque et contrôle des accès IP des revendeurs.
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
-              <span class="text-stelogy-yellow font-semibold"><i class="fa-solid fa-shield-halved mr-1"></i> En lien direct avec mon alternance</span>
-              <button class="btn-read-veille text-slate-400 hover:text-white underline text-xs" data-veille="2">Consulter les articles analysés</button>
+              <span class="text-stelogy-yellow font-semibold"><i class="fa-solid fa-award mr-1"></i> Standard Wi-Fi CERTIFIED 7™</span>
+              <button class="btn-read-veille text-stelogy-yellow hover:text-white underline text-xs font-bold" data-veille="2">Synthèse, Réglementation &amp; Sources</button>
             </div>
           </div>
 
         </div>
 
+        <!-- Comparative Table: Wi-Fi 5 vs Wi-Fi 6/6E vs Wi-Fi 7 -->
+        <div class="glass-card p-6 sm:p-8 rounded-2xl border border-slate-800 mt-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-stelogy-yellow font-bold">Tableau Comparatif Technique</span>
+              <h3 class="font-outfit font-bold text-lg text-white">Évolution des normes Wi-Fi vers le Wi-Fi 7 (IEEE 802.11be)</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-[11px] text-slate-300">Focus Infrastructure &amp; Radio</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-left border-collapse text-xs min-w-[680px]">
+              <thead>
+                <tr class="bg-slate-900 text-slate-200 border-b border-slate-700 font-mono text-[11px] uppercase tracking-wider">
+                  <th class="p-3.5 border-r border-slate-800">Critère Technique</th>
+                  <th class="p-3.5 border-r border-slate-800">Wi-Fi 5 <span class="text-slate-400 font-normal">(802.11ac)</span></th>
+                  <th class="p-3.5 border-r border-slate-800 text-cyan-300">Wi-Fi 6 / 6E <span class="text-slate-400 font-normal">(802.11ax)</span></th>
+                  <th class="p-3.5 bg-stelogy-yellow/10 text-stelogy-yellow">Wi-Fi 7 <span class="text-amber-200/80 font-normal">(802.11be)</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80 text-slate-300">
+                <tr class="hover:bg-slate-900/50">
+                  <td class="p-3 border-r border-slate-800 font-semibold text-white">Adoption / Certification</td>
+                  <td class="p-3 border-r border-slate-800">2013</td>
+                  <td class="p-3 border-r border-slate-800">2019 (6E en 2020)</td>
+                  <td class="p-3 bg-stelogy-yellow/5 font-semibold text-white">2024 (Certifié WFA janv. 2024)</td>
+                </tr>
+                <tr class="hover:bg-slate-900/50">
+                  <td class="p-3 border-r border-slate-800 font-semibold text-white">Bandes de fréquences</td>
+                  <td class="p-3 border-r border-slate-800">5 GHz uniquement</td>
+                  <td class="p-3 border-r border-slate-800">2,4 + 5 GHz (+ 6 GHz en 6E)</td>
+                  <td class="p-3 bg-stelogy-yellow/5 font-semibold text-stelogy-yellow">2,4 + 5 + 6 GHz simultanément (MLO)</td>
+                </tr>
+                <tr class="hover:bg-slate-900/50">
+                  <td class="p-3 border-r border-slate-800 font-semibold text-white">Largeur de canal max.</td>
+                  <td class="p-3 border-r border-slate-800">80 / 160 MHz</td>
+                  <td class="p-3 border-r border-slate-800">160 MHz</td>
+                  <td class="p-3 bg-stelogy-yellow/5 font-semibold text-white">320 MHz <span class="text-[10px] text-slate-400 font-normal">(6 GHz)</span></td>
+                </tr>
+                <tr class="hover:bg-slate-900/50">
+                  <td class="p-3 border-r border-slate-800 font-semibold text-white">Modulation QAM</td>
+                  <td class="p-3 border-r border-slate-800">256-QAM</td>
+                  <td class="p-3 border-r border-slate-800">1024-QAM</td>
+                  <td class="p-3 bg-stelogy-yellow/5 font-semibold text-white">4096-QAM (4K-QAM, +20 %)</td>
+                </tr>
+                <tr class="hover:bg-slate-900/50">
+                  <td class="p-3 border-r border-slate-800 font-semibold text-white">Débit crête théorique</td>
+                  <td class="p-3 border-r border-slate-800">Jusqu'à ~6,9 Gbit/s</td>
+                  <td class="p-3 border-r border-slate-800">Jusqu'à 9,6 Gbit/s</td>
+                  <td class="p-3 bg-stelogy-yellow/5 font-bold text-emerald-400">Jusqu'à 46 Gbit/s</td>
+                </tr>
+                <tr class="hover:bg-slate-900/50">
+                  <td class="p-3 border-r border-slate-800 font-semibold text-white">Technologies clés</td>
+                  <td class="p-3 border-r border-slate-800">MU-MIMO (Downlink)</td>
+                  <td class="p-3 border-r border-slate-800">OFDMA, MU-MIMO bi-dir., BSS Coloring</td>
+                  <td class="p-3 bg-stelogy-yellow/5 font-semibold text-white">MLO, Multi-RU, Preamble Puncturing</td>
+                </tr>
+                <tr class="hover:bg-slate-900/50">
+                  <td class="p-3 border-r border-slate-800 font-semibold text-white">Infrastructure Filaire / PoE</td>
+                  <td class="p-3 border-r border-slate-800">1 Gbit/s • PoE (802.3af/at)</td>
+                  <td class="p-3 border-r border-slate-800">1G / 2,5G • PoE+ (802.3at)</td>
+                  <td class="p-3 bg-stelogy-yellow/5 font-semibold text-cyan-300">2,5G / 10GBASE-T • PoE+ / PoE++ (802.3bt) • Cat 6A</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
       </div>
     </section>
-
 
     <!-- ========================================================================= -->
     <!-- 8. FORMULAIRE DE CONTACT & RÉSEAUX                                       -->
@@ -2429,10 +2781,10 @@
           </div>
           <div class="pt-1.5 border-t border-slate-800/60">
             <div class="flex justify-between text-white font-semibold">
-              <span>CNIL – L'Atelier RGPD (Modules 1, 2 &amp; 3)</span>
+              <span>CNIL – L'Atelier RGPD (Modules 1, 2, 3 &amp; 4)</span>
               <span class="text-emerald-400 font-mono">Validée en 2026</span>
             </div>
-            <p class="text-slate-400 text-[11px]">Scores : 93 % (M1), 80 % (M2), 90 % (M3) • CNIL (01 Déc 2026)</p>
+            <p class="text-slate-400 text-[11px]">Scores : 93 % (M1), 80 % (M2), 90 % (M3), 87 % (M4) • CNIL (01–02 Déc 2026)</p>
           </div>
         </div>
         <!-- Expériences & Stages -->
@@ -2443,7 +2795,7 @@
               <span>Alternant Technicien Support Informatique & Réseau • Stelogy</span>
               <span class="text-stelogy-yellow font-mono">2025 - 2027</span>
             </div>
-            <p class="text-slate-400">Support N1/N2 partenaires revendeurs, diagnostic télécoms (Trunk SIP, Fibre FTTO), ticketing et QoS.</p>
+            <p class="text-slate-400">Support N1/N2 partenaires (Trunk SIP, FTTO/FTTH, QoS), supervision Centreon 2, projet LLD TP-Link Omada et process liens V.I. / routeurs.</p>
           </div>
           <div>
             <div class="flex justify-between text-white font-semibold">
@@ -2466,7 +2818,7 @@
           <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
             <h5 class="font-bold text-white text-[11px] uppercase text-cyan-400 mb-1.5">Compétences Techniques</h5>
             <div class="space-y-1 text-slate-300">
-              <p>• <strong>OS :</strong> Windows, Linux, Ubuntu</p>
+              <p>• <strong>OS :</strong> Windows, Linux (Debian 12, Ubuntu)</p>
               <p>• <strong>Réseaux :</strong> LAN/WAN, Cisco, TCP/IP, VPN, SIP</p>
               <p>• <strong>VM & Cloud :</strong> VMware, VirtualBox, AWS/Azure</p>
               <p>• <strong>Sécurité & Support :</strong> Firewalls, PRA/PCA, Helpdesk</p>

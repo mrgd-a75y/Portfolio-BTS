@@ -1,4 +1,4 @@
-﻿/**
+/**
  * script.js - Portfolio BTS SIO SISR
  * Auteur : Alternant Technicien Support Réseau chez Stelogy Vente Indirecte
  */
@@ -8,11 +8,11 @@
 // =============================================================================
 const projectsData = {
   1: {
-    title: "Déploiement & Industrialisation TP-Link OMADA (CdC, LLD & 2 PPTX)",
+    title: "Déploiement & Industrialisation TP-Link OMADA (LLD & 2 PPTX)",
     context: "Stelogy Vente Indirecte (Situation Professionnelle en Entreprise - Projet Phare)",
     type: "Architecture Réseau, Multi-Tenant Cloud MSP & Sécurité Télécoms",
     competences: [
-      "B1.4 : Travailler en mode projet et collaborer avec les acteurs du SI (CdC, LLD & 2 PPTX Internes)",
+      "B1.4 : Travailler en mode projet et collaborer avec les acteurs du SI (LLD & 2 PPTX Internes)",
       "B1.5 : Mettre à disposition des utilisateurs un service informatique (Déploiement MSP & Support)",
       "B2.1 : Concevoir une solution d'infrastructure réseau (Spécifications techniques & LLD)",
       "B2.2 : Installer, tester et déployer une solution d'infrastructure (Routeur ER706W-4G & Failover 4G)",
@@ -20,7 +20,6 @@ const projectsData = {
     ],
     duration: "Projet d'ingénierie & Déploiement national continu (Depuis Mars 2026)",
     technologies: [
-      "Cahier des Charges (CdC)",
       "LLD (Low Level Design)",
       "2 Diaporamas Formation PPTX",
       "TP-Link Omada SDN",
@@ -32,23 +31,18 @@ const projectsData = {
     ],
     description: `
       <div class="space-y-4 text-xs sm:text-sm text-slate-300">
-        <!-- Bannière Multi-Livrables : CdC + LLD + 2 PPTX -->
+        <!-- Bannière Multi-Livrables : LLD + 2 PPTX -->
         <div class="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 via-slate-900 to-slate-900 border border-stelogy-yellow/40">
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
               <div class="flex flex-wrap items-center gap-2 mb-1">
-                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold">1. CAHIER DES CHARGES</span>
-                <span class="px-2 py-0.5 rounded bg-stelogy-yellow/20 text-stelogy-yellow text-[10px] font-mono font-bold">2. CONCEPTION LLD</span>
-                <span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 text-[10px] font-mono font-bold">3. 2 DIAPORAMAS PPTX</span>
+                <span class="px-2 py-0.5 rounded bg-stelogy-yellow/20 text-stelogy-yellow text-[10px] font-mono font-bold">1. CONCEPTION LLD</span>
+                <span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 text-[10px] font-mono font-bold">2. 2 DIAPORAMAS PPTX</span>
               </div>
-              <h4 class="font-bold text-white text-base">Offre OMADA Vente Indirecte : Du Cadrage au Support Opérationnel</h4>
-              <p class="text-xs text-slate-300 mt-1">Conception & Production : <strong class="text-white">Peter AUBRIE</strong>, <strong class="text-white">Christophe LERICHE</strong> & <strong class="text-stelogy-yellow">Mohamed RAGUED</strong> (Stelogy)</p>
+              <h4 class="font-bold text-white text-base">Offre OMADA Vente Indirecte : Conception &amp; Support Opérationnel</h4>
+              <p class="text-xs text-slate-300 mt-1">Conception &amp; Production : <strong class="text-white">Peter AUBRIE</strong>, <strong class="text-white">Christophe LERICHE</strong> &amp; <strong class="text-stelogy-yellow">Mohamed RAGUED</strong> (Stelogy)</p>
             </div>
             <div class="flex flex-wrap gap-2 w-full sm:w-auto">
-              <a href="cdc-omada.html" target="_blank" class="py-2 px-3 text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-emerald-500/40 transition-all shadow-sm">
-                <i class="fa-solid fa-clipboard-list"></i>
-                <span>CdC</span>
-              </a>
               <a href="lld-omada.html" target="_blank" class="btn-primary-yellow py-2 px-3 text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20">
                 <i class="fa-solid fa-book-open"></i>
                 <span>LLD</span>
@@ -61,46 +55,17 @@ const projectsData = {
           </div>
         </div>
 
-        <!-- 1. Le Cahier des Charges Fonctionnel & Technique -->
-        <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/30">
-          <h4 class="font-bold text-white mb-2 text-sm text-emerald-400 flex items-center gap-2">
-            <i class="fa-solid fa-clipboard-check"></i>
-            <span>1. Cahier des Charges – Offre OMADA Vente Indirecte</span>
-          </h4>
-          <p class="leading-relaxed mb-3">
-            Le <strong>Cahier des Charges</strong> cadre les exigences fonctionnelles, techniques et organisationnelles de l'offre pour garantir un service unifié aux partenaires revendeurs et à leurs clients :
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800">
-              <span class="font-bold text-white block mb-1">Architecture & Infrastructure :</span>
-              <span class="text-slate-300">Plateforme centralisée Omada Cloud avec <strong>tenant dédié par partenaire</strong>, routeur de référence <strong>ER706W-4G</strong> (Wi-Fi 6, 4G+ Cat 6), liaison FTTX + secours LTE (ou variante double LTE).</span>
-            </div>
-            <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800">
-              <span class="font-bold text-white block mb-1">Sécurité & Continuité :</span>
-              <span class="text-slate-300">Cloisonnement strict des droits d'administration (RBAC), secrets techniques hors documents clients, failover automatique 4G transparent sans coupure.</span>
-            </div>
-            <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800">
-              <span class="font-bold text-white block mb-1">Modèle Commercial & RH :</span>
-              <span class="text-slate-300">Distribution en Vente Indirecte via partenaires revendeurs, synergie entre Ingénierie (conception/LLD), Production (Mohamed RAGUED) et Support N1/N2.</span>
-            </div>
-            <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800">
-              <span class="font-bold text-white block mb-1">Plan de Déploiement en 6 Phases :</span>
-              <span class="text-slate-300">1. Planification &rarr; 2. Collecte &rarr; 3. Configuration usine &rarr; 4. Rattachement tenant &rarr; 5. Vérification/Recette &rarr; 6. Mise en service.</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. Supports de formation & Guides internes PowerPoint -->
+        <!-- 1. Supports de formation & Guides internes PowerPoint -->
         <div class="p-4 rounded-xl bg-slate-900/90 border border-orange-500/30">
           <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
             <h4 class="font-bold text-white text-sm text-orange-400 flex items-center gap-2">
               <i class="fa-solid fa-file-powerpoint"></i>
-              <span>2. Supports Internes PowerPoint : Uniformisation des Pratiques</span>
+              <span>1. Supports Internes PowerPoint : Uniformisation des Pratiques</span>
             </h4>
-            <span class="text-[11px] font-mono text-slate-400">Production : Christophe LERICHE & Mohamed RAGUED</span>
+            <span class="text-[11px] font-mono text-slate-400">Production : Christophe LERICHE &amp; Mohamed RAGUED</span>
           </div>
           <p class="leading-relaxed mb-3">
-            Afin d'uniformiser les méthodes de résolution d'incidents au sein de l'équipe Support & Production Stelogy, Mohamed RAGUED a co-conçu deux diaporamas de référence :
+            Afin d'uniformiser les méthodes de résolution d'incidents au sein de l'équipe Support &amp; Production Stelogy, Mohamed RAGUED a co-conçu deux diaporamas de référence :
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
@@ -117,7 +82,7 @@ const projectsData = {
             </div>
             <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
               <div class="flex items-center justify-between mb-1">
-                <span class="font-bold text-white">Support 2 : Gestion Routeur & Liens Omada</span>
+                <span class="font-bold text-white">Support 2 : Gestion Routeur &amp; Liens Omada</span>
                 <span class="font-mono text-orange-400 text-[10px]">14 Diapos</span>
               </div>
               <p class="text-slate-300">Dépannage WAN déconnecté, secours LTE hors service, contrôle physique des voyants LTE Signal / SYS / WLAN / SFP, configuration APN Orange/Bouygues, WAN2 L2TP et diagnostic ports LAN.</p>
@@ -136,9 +101,9 @@ const projectsData = {
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-          <h4 class="font-bold text-white mb-1 text-sm text-stelogy-yellow">3. Dossier de Conception Détaillée (LLD) & Industrialisation</h4>
+          <h4 class="font-bold text-white mb-1 text-sm text-stelogy-yellow">2. Dossier de Conception Détaillée (LLD) &amp; Industrialisation</h4>
           <p class="leading-relaxed">
-            Pour répondre aux exigences du cahier des charges et outiller l'équipe technique, Mohamed RAGUED a participé activement avec l'ingénieur réseau Peter AUBRIE à la rédaction du <strong>Dossier LLD officiel de 22 pages</strong>.
+            Pour outiller l'équipe technique et industrialiser le déploiement des routeurs partenaires, Mohamed RAGUED a participé activement avec l'ingénieur réseau Peter AUBRIE à la rédaction du <strong>Dossier LLD officiel de 22 pages</strong>.
           </p>
         </div>
 
@@ -146,17 +111,17 @@ const projectsData = {
           <h4 class="font-bold text-white mb-2 text-sm">Missions Réalisées par Mohamed RAGUED :</h4>
           <ul class="list-disc pl-5 space-y-2 text-slate-300">
             <li><strong>Rédaction du Document LLD (Low Level Design) :</strong> Spécification technique détaillée de 22 pages cadrant l'architecture matérielle (routeur ER706W-4G avec double connectivité Fibre + 4G LTE secours), la topologie IP, la segmentation par VLANs et les procédures d'exploitation.</li>
-            <li><strong>Modélisation de la Gouvernance & Support :</strong> Définition de la matrice des acteurs (RACI) et de la pyramide d'escalade des incidents à 3 niveaux : N1 (Support Partenaire Revendeur), N2 (Mohamed RAGUED & Peter AUBRIE - Stelogy), N3 (R&D TP-Link / Constructeur).</li>
+            <li><strong>Modélisation de la Gouvernance &amp; Support :</strong> Définition de la matrice des acteurs (RACI) et de la pyramide d'escalade des incidents à 3 niveaux : N1 (Support Partenaire Revendeur), N2 (Mohamed RAGUED &amp; Peter AUBRIE - Stelogy), N3 (R&amp;D TP-Link / Constructeur).</li>
             <li><strong>Industrialisation du Déploiement :</strong> Conception de la procédure standardisée de configuration en atelier (Factory Reset, Upgrade Firmware de référence, injection du template de base, appairage au contrôleur Cloud Omada MSP).</li>
-            <li><strong>Tests de Résilience & Bascule WAN (Failover) :</strong> Validation du basculement automatique et transparent du trafic vers la liaison mobile 4G LTE sans coupure des sessions en cas d'interruption du lien FTTX principal, et reprise arrière (failback) prioritaire.</li>
+            <li><strong>Tests de Résilience &amp; Bascule WAN (Failover) :</strong> Validation du basculement automatique et transparent du trafic vers la liaison mobile 4G LTE sans coupure des sessions en cas d'interruption du lien FTTX principal, et reprise arrière (failback) prioritaire.</li>
             <li><strong>Transfert de Compétences :</strong> Formation des équipes techniques partenaires à l'utilisation du contrôleur Cloud Omada (création des sites clients, surveillance des alertes, gestion des baux DHCP et des VLANs).</li>
           </ul>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-          <h4 class="font-bold text-white mb-1 text-sm text-emerald-400">Bilan & Impact Opérationnel</h4>
+          <h4 class="font-bold text-white mb-1 text-sm text-emerald-400">Bilan &amp; Impact Opérationnel</h4>
           <p class="leading-relaxed">
-            Le cahier des charges, le LLD et les 2 diaporamas internes forment un écosystème documentaire complet validé par la direction technique de Stelogy. Plus de 50 routeurs ER706W-4G ont déjà été déployés avec succès auprès de partenaires revendeurs. Le temps moyen de déploiement d'un nouveau site a été réduit de plus de 40%, et la résolution des incidents FTTH/LTE au support a été accélérée grâce à l'arbre de diagnostic standardisé.
+            Le LLD et les 2 diaporamas internes forment un écosystème documentaire complet validé par la direction technique de Stelogy. Plus de 50 routeurs ER706W-4G ont déjà été déployés avec succès auprès de partenaires revendeurs. Le temps moyen de déploiement d'un nouveau site a été réduit de plus de 40%, et la résolution des incidents FTTH/LTE au support a été accélérée grâce à l'arbre de diagnostic standardisé.
           </p>
         </div>
       </div>
@@ -315,59 +280,170 @@ const projectsData = {
     `
   },
 
-    3: {
-    title: "Système Réseau d'une Boulangerie (Architecture & Sécurité TPE)",
-    context: "Projet Personnel & Prestation Réseau Commerce",
-    type: "Architecture Réseau Local, Sécurité Monétique & Haute Disponibilité",
+  3: {
+    title: "Mise en Service Liens Opérateur V.I. (50%) & Paramétrage Routeurs TP-Link",
+    context: "Stelogy Vente Indirecte (Procédures Opérationnelles de Production)",
+    type: "Provisioning Lien Opérateur & Pré-configuration Routeurs Clients",
     competences: [
-      "B1.3 : Développer la présence en ligne de l'organisation",
-      "B1.5 : Mettre à disposition des utilisateurs un service informatique",
-      "B2.1 : Concevoir une solution d'infrastructure réseau sécurisée",
-      "B2.2 : Installer, tester et déployer une solution d'infrastructure",
-      "B2.3 : Administrer et superviser les équipements réseaux"
+      "B1.1 : Gérer le patrimoine informatique (Suivi des commandes liens 50% sur ELO/Claris, traçabilité SharePoint et paramètres opérateurs)",
+      "B1.2 : Répondre aux incidents et aux demandes d'assistance (Standardisation de la mise en service et notification proactive des revendeurs)",
+      "B1.5 : Mettre à disposition des utilisateurs un service informatique (Création de comptes Radius CODEPI et préparation complète des routeurs TP-Link)",
+      "B2.2 : Installer, tester et déployer une solution d'infrastructure (Configuration WAN PPPoE/VLAN/DNS, LAN 192.168.1.1, SIP ALG, Firewall, HTTPS & module 4G)",
+      "B2.3 : Administrer et superviser les systèmes et réseaux (Activation SNMP, autorisation du Ping WAN pour la supervision Centreon et configuration horaire)"
     ],
-    duration: "Projet personnel d'étude, maquettage et déploiement réel (40 heures)",
+    duration: "Procédures standards de production • Activité continue en alternance",
     technologies: [
-      "VLANs 802.1Q",
-      "Routeur Multi-WAN avec Failover 4G LTE",
-      "Switch Managé Gigabit L2",
-      "Monétique IP & TPE Dédiés",
-      "Bornes Wi-Fi & SSID Isolés (Portail Captif)",
-      "Vidéosurveillance IP (NVR)",
-      "Onduleur Line-Interactive (UPS)",
-      "VPN d'Administration Distante"
+      "ELO & Claris (Gestion Commandes)",
+      "CODEPI (Compte Radius Universel)",
+      "CRM Zoho & SharePoint BU VI",
+      "WAN PPPoE / VLAN / MTU Opérateurs",
+      "Routeur TP-Link (192.168.0.1 → 192.168.1.1)",
+      "Wi-Fi & Band Steering",
+      "SIP ALG & Firewall (Ping WAN)",
+      "SNMP / HTTPS / Accès Distant & 4G"
     ],
     description: `
       <div class="space-y-4 text-xs sm:text-sm text-slate-300">
-        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-          <h4 class="font-bold text-white mb-1 text-sm text-emerald-400">Problématique & Besoin Métier</h4>
-          <p class="leading-relaxed">
-            Une boulangerie artisanale disposant d'un espace salon de dégustation subissait des interruptions régulières de son système d'encaissement : lors des instabilités de la box Internet opérateur, les terminaux de paiement électronique (TPE) et la caisse tactile se bloquaient, générant des files d'attente et des pertes directes de chiffre d'affaires. De plus, les caméras IP de surveillance et le Wi-Fi offert aux clients partageaient tous le même réseau plat non sécurisé.
-          </p>
+        <!-- Bannière regroupement & documents PDF / PowerPoint -->
+        <div class="p-4 rounded-xl bg-gradient-to-r from-emerald-500/10 via-slate-900 to-slate-900 border border-emerald-500/40">
+          <div class="flex flex-col gap-3">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold">2 PROCÉDURES COMPLÉMENTAIRES • PDF &amp; PPTX</span>
+              <h4 class="font-bold text-white text-base mt-1">Pourquoi regrouper ces deux process ?</h4>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Chez Stelogy Vente Indirecte, les partenaires commandent soit <strong>un lien seul</strong>, soit <strong>un routeur seul</strong>, soit <strong>un lien suivi de son routeur</strong>. Ces deux procédures distinctes s'enchaînent donc logiquement dans la chaîne de livraison client.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-slate-950/85 border border-slate-800 flex flex-col justify-between gap-2">
+                <div>
+                  <span class="font-bold text-emerald-400 block">1. Mise en service des liens V.I. 50%</span>
+                  <span class="text-[11px] text-slate-400">ELO, Claris, CODEPI Radius, Zoho, Mail &amp; SharePoint (34 diapositives)</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <a href="Process_Mise_en_Service_Lien_VI_Stelogy.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 font-mono font-bold text-[11px]"><i class="fa-solid fa-file-pdf mr-1"></i>Ouvrir PDF</a>
+                  <a href="Process_Mise_en_Service_Lien_VI_Stelogy.pdf" download class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-mono text-[11px]" title="Télécharger le PDF"><i class="fa-solid fa-download"></i></a>
+                  <a href="Process_Mise_en_Service_Lien_VI_Stelogy.pptx" download class="px-2.5 py-1 rounded bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/30 font-mono font-bold text-[11px]"><i class="fa-solid fa-file-powerpoint mr-1"></i>PowerPoint (.pptx)</a>
+                </div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-950/85 border border-slate-800 flex flex-col justify-between gap-2">
+                <div>
+                  <span class="font-bold text-orange-400 block">2. Paramétrage Routeur TP-Link</span>
+                  <span class="text-[11px] text-slate-400">Connexion, Wi-Fi, WAN, LAN, SIP ALG, SNMP, HTTPS &amp; 4G (60 diapositives)</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <a href="Process_Parametrage_Routeur_TPLink_ER706W_Stelogy.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 font-mono font-bold text-[11px]"><i class="fa-solid fa-file-pdf mr-1"></i>Ouvrir PDF</a>
+                  <a href="Process_Parametrage_Routeur_TPLink_ER706W_Stelogy.pdf" download class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-mono text-[11px]" title="Télécharger le PDF"><i class="fa-solid fa-download"></i></a>
+                  <a href="Process_Parametrage_Routeur_TPLink_ER706W_Stelogy.pptx" download class="px-2.5 py-1 rounded bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/30 font-mono font-bold text-[11px]"><i class="fa-solid fa-file-powerpoint mr-1"></i>PowerPoint (.pptx)</a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div>
-          <h4 class="font-bold text-white mb-2 text-sm">Solution Technique Conçue et Déployée :</h4>
-          <ul class="list-disc pl-5 space-y-2 text-slate-300">
-            <li><strong>Segmentation Réseau par VLANs (IEEE 802.1Q) :</strong>
-              <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-400">
-                <li><span class="text-white font-mono">VLAN 10 - Monétique & Encaissement :</span> Caisse enregistreuse et TPE IP isolés de tout autre équipement, avec règles de filtrage pare-feu strictes vers les passerelles bancaires.</li>
-                <li><span class="text-white font-mono">VLAN 20 - Sécurité & Caméras :</span> Caméras de vidéosurveillance IP et serveur enregistreur (NVR), sans accès sortant direct vers Internet non contrôlé.</li>
-                <li><span class="text-white font-mono">VLAN 30 - Gestion & Bureautique :</span> Ordinateur de gestion du commerçant, imprimante réseau et accès aux plateformes fournisseurs.</li>
-                <li><span class="text-white font-mono">VLAN 40 - Wi-Fi Public Client :</span> Réseau Wi-Fi invité avec portail captif, isolation entre clients (Client Isolation) et bridage de bande passante (QoS) pour ne pas saturer la ligne.</li>
-              </ul>
-            </li>
-            <li><strong>Secours Internet Automatique (Failover 4G LTE) :</strong> Installation d'un routeur multi-WAN configuré avec bascule automatique à chaud : en cas de défaillance du lien ADSL/Fibre, le trafic monétique et caisse bascule instantanément sur un modem 4G LTE avec carte SIM de secours en moins de 10 secondes.</li>
-            <li><strong>Protection Électrique :</strong> Intégration d'un onduleur ondulé pour la baie informatique assurant 45 minutes d'autonomie en cas de micro-coupure de courant.</li>
-            <li><strong>Accès d'Administration Distante Sécurisé :</strong> Configuration d'un tunnel VPN chiffré permettant au commerçant d'accéder aux caméras et aux rapports de caisse à distance sur smartphone en toute sécurité.</li>
+        <!-- Process 1 : Mise en service des liens V.I. 50% -->
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/30">
+          <h4 class="font-bold text-white mb-2 text-sm text-emerald-400 flex items-center gap-2">
+            <i class="fa-solid fa-network-wired"></i>
+            <span>Process 1 — Mise en service des liens V.I. à 50%</span>
+          </h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
+            <li><strong>Repérage des commandes (ELO → Claris) :</strong> Sous <code>ELO &gt; Eligibilité &gt; Commandes</code>, filtrage sur le statut <code>50%</code>, copie de la référence (<code>E...</code>) puis recherche dans <code>Claris &gt; Infos Cmde &gt; IDocsimple</code> pour vérifier le <code>PrestaID</code>, la date/heure de RDV et la présence du Radius.</li>
+            <li><strong>Provisioning Radius (CODEPI → Claris) :</strong> Si absent, recherche du <code>PrestaID</code> sous <code>CODEPI &gt; Prestations</code>, contrôle du client/référence/FTTH ou FTTO, puis création d'un <code>Nouveau Compte Radius Universelle</code> (<code>Profil Radius</code> + <code>Pool WAN public</code> + <code>Passer la commande</code>).</li>
+            <li><strong>Renseignement Claris &amp; Paramètres Opérateurs :</strong> Saisie de l'identifiant, du mot de passe, de l'IP WAN, des DNS Google (<code>8.8.8.8</code> / <code>8.8.4.4</code>), du VLAN opérateur et du MTU (<em>Orange : 1456 ; Kosc, Bouygues Telecom, SFR, Lumière : 1492 ; Prizz, Covage : 1440</em>), validés par initiales et date.</li>
+            <li><strong>Communication &amp; SharePoint :</strong> Identification du Gestionnaire de Compte sous <code>Zoho</code> et de l'e-mail technique sous <code>ELO &gt; Revendeurs</code>, envoi du mail de notification (Cc : déploiement, coordination, commercial Stelogy) et mise à jour du fichier <code>Déploiement liens 2025</code> (SharePoint BU VI).</li>
           </ul>
         </div>
 
-        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-          <h4 class="font-bold text-white mb-1 text-sm text-emerald-400">Bilan & Retour d'Expérience</h4>
-          <p class="leading-relaxed">
-            Le réseau est désormais totalement résilient. Depuis la mise en service, zéro panne d'encaissement n'a été constatée malgré plusieurs coupures du FAI principal (relais 4G transparent). La sécurité des transactions bancaires est assurée conformément aux recommandations de sécurité monétique.
-          </p>
+        <!-- Process 2 : Paramétrage Routeur TP-Link -->
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-orange-500/30">
+          <h4 class="font-bold text-white mb-2 text-sm text-orange-400 flex items-center gap-2">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Process 2 — Paramétrage basique d'un routeur TP-Link</span>
+          </h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
+            <li><strong>Première connexion &amp; Accès local :</strong> Connexion sur l'adresse par défaut <code>http://192.168.0.1</code> et réinitialisation initiale du mot de passe administrateur.</li>
+            <li><strong>Configuration Wi-Fi :</strong> Paramétrage sans fil standard et configuration avancée du Wi-Fi.</li>
+            <li><strong>Network (WAN &amp; LAN) :</strong> Configuration de l'accès WAN opérateur (ex. FTTH Orange), puis passage du LAN vers <code>192.168.1.1</code> (sauvegarde, débranchement RJ45 5 secondes pour renouveler l'interface et reconnexion sur <code>192.168.1.1</code>).</li>
+            <li><strong>Transmission &amp; Firewall :</strong> Désactivation du <code>SIP ALG</code> (téléphonie VoIP) et désactivation du <code>Block Ping du WAN</code> dans le Firewall.</li>
+            <li><strong>System Tools &amp; Option 4G :</strong> Configuration du protocole <code>SNMP</code>, réglage des fuseaux horaires, activation <code>HTTPS</code> / <code>Accès Distant</code>, finalisation <code>Admin Setup</code> et ajout des informations dédiées pour les routeurs 4G.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+
+  4: {
+    title: "Déploiement & Configuration Linux Debian 12 (VMware Workstation)",
+    context: "ScholaNova • TP École BTS SIO SISR 2ème année (29 Octobre 2026)",
+    type: "Virtualisation, Administration Système GNU/Linux & Recette CLI",
+    competences: [
+      "B1.1 : Gérer le patrimoine informatique (Dimensionnement matériel, partitionnement LVM, conventions de nommage)",
+      "B1.5 : Mettre à disposition des utilisateurs un service informatique (Installation Debian 12 & environnement Xfce)",
+      "B2.1 : Concevoir une solution d'infrastructure (Respect strict du cahier des charges technique)",
+      "B2.2 : Installer, tester et déployer une solution d'infrastructure (Recette complète en ligne de commande)"
+    ],
+    duration: "TP Atelier Système • 29 Octobre 2026",
+    technologies: [
+      "GNU/Linux Debian 12.14 (Bookworm)",
+      "VMware Workstation Pro",
+      "Amorçage UEFI & GRUB",
+      "Partitionnement LVM",
+      "Réseau NAT & DHCP",
+      "Xfce Desktop",
+      "CLI Linux (lscpu, free, lsblk, ip)"
+    ],
+    description: `
+      <div class="space-y-4 text-xs sm:text-sm text-slate-300">
+        <!-- Bannière Téléchargements PDF & Word -->
+        <div class="p-4 rounded-xl bg-gradient-to-r from-indigo-500/10 via-slate-900 to-slate-900 border border-indigo-500/40">
+          <div class="flex flex-col gap-3">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-mono font-bold">TP SYSTÈME LINUX • SCHOLANOVA</span>
+              <h4 class="font-bold text-white text-base mt-1">Documents du TP : Compte-Rendu Illustré &amp; Consignes</h4>
+              <p class="text-xs text-slate-300 mt-0.5">Auteur : <strong class="text-stelogy-yellow">Mohamed RAGUED</strong> • BTS SIO SISR 2ème année • 29/10/2026</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-2">
+                <span class="font-semibold text-white">Compte-Rendu (avec captures)</span>
+                <div class="flex gap-1.5">
+                  <a href="TP_Linux_Debian_Compte_Rendu_Mohamed_RAGUED.pdf" download class="px-2.5 py-1 rounded bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 font-mono font-bold text-[11px]"><i class="fa-solid fa-file-pdf mr-1"></i>PDF</a>
+                  <a href="TP_Linux_Debian_Compte_Rendu_Mohamed_RAGUED.docx" download class="px-2.5 py-1 rounded bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-500/30 font-mono font-bold text-[11px]"><i class="fa-solid fa-file-word mr-1"></i>Word</a>
+                </div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-2">
+                <span class="font-semibold text-white">Consignes &amp; Cahier des Charges</span>
+                <div class="flex gap-1.5">
+                  <a href="TP_Linux_Debian_Consignes.pdf" download class="px-2.5 py-1 rounded bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 font-mono font-bold text-[11px]"><i class="fa-solid fa-file-pdf mr-1"></i>PDF</a>
+                  <a href="TP_Linux_Debian_Consignes.docx" download class="px-2.5 py-1 rounded bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-500/30 font-mono font-bold text-[11px]"><i class="fa-solid fa-file-word mr-1"></i>Word</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spécifications Techniques -->
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-indigo-500/30">
+          <h4 class="font-bold text-white mb-2 text-sm text-indigo-300">Spécifications Respectées (VMware Workstation)</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <div class="p-2 rounded bg-slate-950/80 border border-slate-800"><span class="text-slate-400 block">CPU :</span><strong class="text-white">2 CPU / 2 Cœurs (4 vCPU)</strong></div>
+            <div class="p-2 rounded bg-slate-950/80 border border-slate-800"><span class="text-slate-400 block">RAM :</span><strong class="text-white">4096 Mo (4 Go)</strong></div>
+            <div class="p-2 rounded bg-slate-950/80 border border-slate-800"><span class="text-slate-400 block">Disque :</span><strong class="text-white">100 Go (LVM dynamique)</strong></div>
+            <div class="p-2 rounded bg-slate-950/80 border border-slate-800"><span class="text-slate-400 block">Réseau &amp; Boot :</span><strong class="text-white">NAT • Firmware UEFI</strong></div>
+            <div class="p-2 rounded bg-slate-950/80 border border-slate-800"><span class="text-slate-400 block">Hostname :</span><strong class="text-stelogy-yellow font-mono">ragued</strong></div>
+            <div class="p-2 rounded bg-slate-950/80 border border-slate-800"><span class="text-slate-400 block">Utilisateur :</span><strong class="text-stelogy-yellow font-mono">mohamed</strong></div>
+          </div>
+        </div>
+
+        <!-- Recette et Validation CLI -->
+        <div>
+          <h4 class="font-bold text-white mb-2 text-sm">Recette &amp; Validation en Ligne de Commande :</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
+            <li><code>hostname</code> / <code>whoami</code> : Validation du nom d'hôte (<code>ragued</code>) et du compte utilisateur standard (<code>mohamed</code>).</li>
+            <li><code>lscpu</code> &amp; <code>free -h</code> : Confirmation des 4 vCPUs (cœurs 0-3) et des 3,8 GiB de mémoire vive.</li>
+            <li><code>lsblk</code> : Vérification du disque <code>sda</code> (100 Go), partition EFI (<code>sda1</code>), <code>/boot</code> (<code>sda2</code>) et groupe de volumes LVM <code>ragued--vg</code> (<code>root</code> + <code>swap_1</code>).</li>
+            <li><code>ip address</code> &amp; <code>ip route</code> : Contrôle de l'interface <code>ens33</code> en DHCP NAT (<code>192.168.137.133/24</code>) et passerelle par défaut (<code>192.168.137.2</code>).</li>
+          </ul>
         </div>
       </div>
     `
@@ -380,24 +456,122 @@ const projectsData = {
 // =============================================================================
 const veilleData = {
   1: {
-    title: "Synthèse Veille : La Révolution Wi-Fi 7 (IEEE 802.11be) & Réseaux d'Entreprise",
+    title: "Axe 1 : Fondamentaux du Wi-Fi d'Entreprise & Évolution vers le Wi-Fi 6 / 6E",
     content: `
       <div class="space-y-4 text-xs sm:text-sm text-slate-300">
-        <!-- Cadre & Enjeux -->
+        <!-- Cadre -->
         <div class="p-4 rounded-xl bg-gradient-to-r from-cyan-500/10 via-slate-900 to-slate-900 border border-cyan-500/30">
           <div class="flex items-center gap-2 mb-1">
-            <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 font-mono text-[10px] font-bold">SUJET PHARE SISR</span>
-            <span class="text-xs text-slate-400">Norme IEEE 802.11be • Extremely High Throughput (EHT)</span>
+            <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 font-mono text-[10px] font-bold">AXE 1 • FONDAMENTAUX WLAN</span>
+            <span class="text-xs text-slate-400">Wi-Fi 4 (802.11n) → Wi-Fi 5 (802.11ac) → Wi-Fi 6 / 6E (802.11ax)</span>
           </div>
-          <h4 class="font-bold text-white text-base">Le Wi-Fi 7 : Rupture Technologique vers le Sans-Fil Haute Performance</h4>
+          <h4 class="font-bold text-white text-base">Maîtriser les architectures sans-fil professionnelles avant la transition Wi-Fi 7</h4>
           <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-            Certifié par la <strong>Wi-Fi Alliance en janvier 2024</strong>, le Wi-Fi 7 marque le saut générationnel le plus ambitieux de l'histoire du sans-fil. Contrairement aux évolutions antérieures axées sur le débit crête théorique, le 802.11be est pensé pour garantir une <strong>latence déterministe prévisible (&lt; 5 ms)</strong>, une résilience sans-fil de niveau filaire et une efficacité spectrale maximale dans les environnements à très forte densité.
+            Avant d'aborder le Wi-Fi 7, une veille sur les standards sans-fil repose sur la compréhension fine de la couche radio (IEEE 802.11), de la cohabitation multi-utilisateurs et de l'administration centralisée par contrôleur SDN.
           </p>
         </div>
 
-        <!-- Piliers Technologiques -->
+        <!-- 4 Blocs techniques -->
         <div>
-          <h4 class="font-bold text-white text-sm text-stelogy-yellow mb-2">Les 4 Piliers Technologiques Majeurs du Wi-Fi 7 :</h4>
+          <h4 class="font-bold text-white text-sm text-cyan-400 mb-2">Concepts Clés du Wi-Fi d'Entreprise :</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+              <span class="font-bold text-white flex items-center gap-1.5 mb-1">
+                <i class="fa-solid fa-tower-broadcast text-cyan-400"></i>
+                <span>1. Bandes 2,4 / 5 / 6 GHz &amp; Canaux</span>
+              </span>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                <strong>2,4 GHz :</strong> forte portée mais congestionné (seuls 3 canaux non chevauchants : 1, 6, 11). <strong>5 GHz :</strong> débit supérieur et canaux plus larges (attention au mécanisme radar <em>DFS</em>). <strong>6 GHz (Wi-Fi 6E) :</strong> spectre dédié sans équipements hérités lents.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+              <span class="font-bold text-white flex items-center gap-1.5 mb-1">
+                <i class="fa-solid fa-people-arrows text-stelogy-yellow"></i>
+                <span>2. OFDMA, MU-MIMO &amp; Roaming</span>
+              </span>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Introduit avec le Wi-Fi 6 (802.11ax), l'<strong>OFDMA</strong> découpe un canal en sous-porteuses pour servir plusieurs clients simultanément, tandis que le <strong>BSS Coloring</strong> limite les interférences entre bornes voisines et que <strong>802.11k/v/r</strong> assure un roaming fluide.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+              <span class="font-bold text-white flex items-center gap-1.5 mb-1">
+                <i class="fa-solid fa-lock text-emerald-400"></i>
+                <span>3. Sécurité WPA2 → WPA3 &amp; 802.1X</span>
+              </span>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Segmentation des réseaux par VLAN (<em>Corporate</em>, <em>Invités</em> via portail captif, <em>IoT</em>) et passage vers <strong>WPA3-Enterprise (chiffrement SAE / 802.1X RADIUS)</strong> avec protection des trames de gestion (PMF).
+              </p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
+              <span class="font-bold text-white flex items-center gap-1.5 mb-1">
+                <i class="fa-solid fa-cloud text-purple-400"></i>
+                <span>4. Gestion Centralisée (Omada SDN)</span>
+              </span>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Pilotage unifié des bornes d'accès (provisioning Zero-Touch, ajustement dynamique de puissance d'émission et de canal <em>AI WLAN Optimization</em>, suivi en temps réel des clients).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sources -->
+        <div>
+          <h4 class="font-bold text-white text-sm text-stelogy-yellow mb-2">Ressources &amp; Référentiels Consultés :</h4>
+          <div class="space-y-2">
+            <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>TP-Link Training • Référentiel OCNA Wireless (2026)</span>
+                <span class="font-mono text-cyan-400 text-[10px]">Certification Validée</span>
+              </div>
+              <div class="font-bold text-white text-xs mt-0.5">« Omada Certified Network Administrator – Conception, Roaming &amp; Optimisation RF »</div>
+              <p class="text-xs text-slate-400 mt-1">Couverture radio, planification des canaux, isolation client, portails captifs et dépannage sans-fil en architecture multi-sites.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>IT-Connect • Guide Réseaux Sans-Fil</span>
+                <span class="font-mono text-emerald-400 text-[10px]">Sécurité &amp; Normes</span>
+              </div>
+              <div class="font-bold text-white text-xs mt-0.5">« Évolution du Wi-Fi et sécurisation WPA3 / 802.1X en entreprise »</div>
+              <p class="text-xs text-slate-400 mt-1">Comparatif détaillé entre WPA2-PSK, WPA3-SAE (résistance aux attaques par dictionnaire hors-ligne) et authentification RADIUS en entreprise.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lien parcours -->
+        <div class="p-4 rounded-xl bg-slate-900/60 border border-cyan-500/30">
+          <h4 class="font-bold text-white text-xs mb-1 text-cyan-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-certificate"></i>
+            <span>Lien Direct avec ma Certification OCNA Wireless (09/06/2026) :</span>
+          </h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            L'obtention de ma certification officielle <strong>TP-Link Omada OCNA Wireless</strong> (ID : <code>CAB4CF1D5F7044F1</code>) le 09 juin 2026 valide cette maîtrise des fondamentaux Wi-Fi et me donne les bases concrètes pour accompagner le déploiement des futures générations Wi-Fi 7.
+          </p>
+        </div>
+      </div>
+    `
+  },
+  2: {
+    title: "Axe 2 : Le Wi-Fi 7 (IEEE 802.11be EHT) & Impacts sur les Infrastructures",
+    content: `
+      <div class="space-y-4 text-xs sm:text-sm text-slate-300">
+        <!-- Cadre & Enjeux -->
+        <div class="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 via-slate-900 to-slate-900 border border-stelogy-yellow/35">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded bg-stelogy-yellow/20 text-stelogy-yellow font-mono text-[10px] font-bold">AXE 2 • WI-FI 7 (EHT)</span>
+            <span class="text-xs text-slate-400">Norme IEEE 802.11be • Extremely High Throughput</span>
+          </div>
+          <h4 class="font-bold text-white text-base">Le Wi-Fi 7 : Très Haut Débit, Latence Déterministe &amp; Migration Filaire</h4>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+            Lancé commercialement avec la certification <strong>Wi-Fi CERTIFIED 7™ (janvier 2024)</strong> et largement déployé en <strong>2025–2026</strong> dans les box fibre opérateurs comme sur les bornes d'entreprise, le Wi-Fi 7 vise autant la <strong>stabilité de la latence (&lt; 5 ms)</strong> et la tenue en haute densité que les débits bruts jusqu'à <strong>46 Gbit/s</strong>.
+          </p>
+        </div>
+
+        <!-- 4 Piliers -->
+        <div>
+          <h4 class="font-bold text-white text-sm text-stelogy-yellow mb-2">Les 4 Piliers Technologiques du Wi-Fi 7 :</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             
             <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
@@ -406,126 +580,96 @@ const veilleData = {
                 <span>1. Multi-Link Operation (MLO)</span>
               </span>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Révolution architecturale majeure : un terminal compatible peut émettre et recevoir <strong>simultanément sur plusieurs bandes de fréquences (2.4 GHz, 5 GHz et 6 GHz)</strong>. En cas d'interférence ou de saturation sur une bande, les paquets basculent instantanément sans aucune rupture de session ni gigue.
+                Un terminal compatible peut agréger et utiliser <strong>simultanément les bandes 2,4 GHz, 5 GHz et 6 GHz</strong>. En cas de congestion ou de perturbation sur une bande, le trafic bascule instantanément sans couper la session.
               </p>
             </div>
 
             <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
               <span class="font-bold text-white flex items-center gap-1.5 mb-1">
                 <i class="fa-solid fa-gauge-high text-cyan-400"></i>
-                <span>2. Canaux 320 MHz & Modulation 4K-QAM</span>
+                <span>2. Canaux 320 MHz &amp; 4096-QAM (4K-QAM)</span>
               </span>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Doublement de la largeur de canal maximale (passant de 160 MHz à <strong>320 MHz</strong> dans la bande des 6 GHz) et modulation <strong>4096-QAM</strong> (12 bits par symbole au lieu de 10), propulsant les débits théoriques jusqu'à <strong>46 Gbit/s</strong> (x4,8 par rapport au Wi-Fi 6).
+                Doublement de la largeur de canal dans la bande 6 GHz (<strong>320 MHz</strong> contre 160 MHz) combiné à la modulation <strong>4K-QAM</strong> (12 bits/symbole, +20 % de densité par rapport à 1024-QAM), portant le débit crête théorique à <strong>46 Gbit/s</strong>.
               </p>
             </div>
 
             <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
               <span class="font-bold text-white flex items-center gap-1.5 mb-1">
                 <i class="fa-solid fa-puzzle-piece text-purple-400"></i>
-                <span>3. Multi-RU & Preamble Puncturing</span>
+                <span>3. Multi-RU &amp; Preamble Puncturing</span>
               </span>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Possibilité d'allouer plusieurs unités de ressources (RU) à un même utilisateur et de « trouer » un canal pollué par une interférence ponctuelle au lieu de condamner l'ensemble du spectre de 80, 160 ou 320 MHz.
+                Permet d'assigner plusieurs unités de ressources (RU) à un seul terminal et de « percer » (<em>puncturer</em>) uniquement la portion de canal perturbée par une interférence radar ou voisine, au lieu de perdre l'ensemble du canal large.
               </p>
             </div>
 
             <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800">
               <span class="font-bold text-white flex items-center gap-1.5 mb-1">
                 <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-                <span>4. Sécurité WPA3 & Chiffrement 192 bits</span>
+                <span>4. Sécurité WPA3 &amp; Réglementation ARCEP</span>
               </span>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Obligation stricte du protocole <strong>WPA3-Enterprise</strong> sur la bande des 6 GHz, éliminant les vulnérabilités WPA2 historiques (KRACK), avec authentification 802.1X et chiffrement de trames de gestion protégées (PMF).
+                <strong>WPA3 obligatoire</strong> sur le 6 GHz. En France / Europe (cadre <strong>ARCEP / ANFR</strong>), seule la bande basse 6 GHz (<code>5945–6425 MHz</code>, 480 MHz) est ouverte, limitant le nombre de canaux 320 MHz non chevauchants et rendant le <em>Puncturing</em> essentiel.
               </p>
             </div>
 
           </div>
         </div>
 
-        <!-- Impact Infrastructure SISR -->
+        <!-- Impact Filaire -->
         <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
           <h4 class="font-bold text-white text-xs mb-1 text-stelogy-yellow flex items-center gap-1.5">
             <i class="fa-solid fa-server"></i>
-            <span>Impact Direct sur l'Infrastructure Filaire (Switching & Câblage) :</span>
+            <span>Impact Direct sur l'Infrastructure Filaire (Switchs, PoE &amp; Câblage SISR) :</span>
           </h4>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Le déploiement de bornes Wi-Fi 7 d'entreprise déplace le goulot d'étranglement vers le réseau filaire : les liaisons montantes (Uplink) en Gigabit Ethernet (1 Gbps) s'avèrent obsolètes et doivent migrer vers des ports <strong>Multi-Gigabit (2.5G ou 10GBASE-T)</strong>. De plus, la puissance requise par les points d'accès multi-radios impose l'adoption de commutateurs <strong>PoE+ (802.3at)</strong> voire <strong>PoE++ (802.3bt jusqu'à 60W)</strong> et un câblage cuivre blindé Cat 6A au minimum.
+            L'arrivée des bornes d'accès Wi-Fi 7 déplace le goulot d'étranglement sur le LAN : les ports switchs <strong>1 Gbit/s deviennent insuffisants</strong> et imposent des uplinks <strong>Multi-Gigabit (2.5G ou 10GBASE-T)</strong>. La consommation multi-radio exige également des switchs <strong>PoE+ (802.3at) voire PoE++ (802.3bt)</strong> et un câblage cuivre <strong>Cat 6A</strong> au minimum.
           </p>
         </div>
 
-        <!-- Articles Analysés -->
+        <!-- Sources Analysées -->
         <div>
-          <h4 class="font-bold text-white text-sm text-stelogy-yellow mb-2">Articles & Sources Clés Analysées :</h4>
+          <h4 class="font-bold text-white text-sm text-stelogy-yellow mb-2">Articles &amp; Sources Suivis :</h4>
           <div class="space-y-2">
             <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
               <div class="flex items-center justify-between text-xs text-slate-400">
-                <span>Wi-Fi Alliance • Communiqué Officiel (2024)</span>
-                <span class="font-mono text-cyan-400 text-[10px]">Certification Mondiale</span>
+                <span>Wi-Fi Alliance • Programme Officiel (Janv. 2024 – 2026)</span>
+                <span class="font-mono text-cyan-400 text-[10px]">Standard &amp; Certification</span>
               </div>
-              <div class="font-bold text-white text-xs mt-0.5">« Wi-Fi CERTIFIED 7™ : The Next Generation of Wireless Connectivity »</div>
-              <p class="text-xs text-slate-400 mt-1">Lancement officiel du programme d'interopérabilité, validation des spécifications MLO et calendrier d'adoption par les constructeurs grand public et entreprises.</p>
+              <div class="font-bold text-white text-xs mt-0.5">« Wi-Fi CERTIFIED 7™ : Multi-Link Operation, 320 MHz et performances déterministes »</div>
+              <p class="text-xs text-slate-400 mt-1">Spécifications d'interopérabilité mondiales et accélération de l'adoption sur les équipements d'entreprise et passerelles FTTH.</p>
             </div>
 
             <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
               <div class="flex items-center justify-between text-xs text-slate-400">
-                <span>LeMagIT • Analyse Infrastructure (2024)</span>
-                <span class="font-mono text-stelogy-yellow text-[10px]">Architecture Réseau</span>
+                <span>LeMagIT • Analyse Infrastructure Entreprise</span>
+                <span class="font-mono text-stelogy-yellow text-[10px]">Switching &amp; PoE++</span>
               </div>
-              <div class="font-bold text-white text-xs mt-0.5">« Pourquoi le Wi-Fi 7 pousse les DSI à renouveler d'urgence leurs commutateurs »</div>
-              <p class="text-xs text-slate-400 mt-1">Étude sur l'inadéquation des switchs Gigabit d'ancienne génération face aux bornes Wi-Fi 7 et calcul du retour sur investissement du câblage Cat 6A et du PoE++.</p>
+              <div class="font-bold text-white text-xs mt-0.5">« Pourquoi le Wi-Fi 7 impose le renouvellement des switchs vers le Multi-Gigabit et le PoE++ »</div>
+              <p class="text-xs text-slate-400 mt-1">Dimensionnement électrique PoE++ (802.3bt), ports 2.5G/10G et modernisation du câblage Cat 6A pour absorber le trafic sans-fil.</p>
             </div>
 
             <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
               <div class="flex items-center justify-between text-xs text-slate-400">
-                <span>IT-Connect • Dossier Technique (2024)</span>
-                <span class="font-mono text-emerald-400 text-[10px]">Protocole & Radio</span>
+                <span>ARCEP / IT-Connect • Réglementation &amp; Technique France (2024–2026)</span>
+                <span class="font-mono text-emerald-400 text-[10px]">Spectre 6 GHz France</span>
               </div>
-              <div class="font-bold text-white text-xs mt-0.5">« Comprendre le Wi-Fi 7 (802.11be) : Bandes de fréquences, MLO, 4K-QAM et bande des 6 GHz en France »</div>
-              <p class="text-xs text-slate-400 mt-1">Analyse du cadre réglementaire ARCEP en France, contraintes de coexistence avec les faisceaux hertziens et mécanismes de sélection dynamique de fréquence (DFS).</p>
+              <div class="font-bold text-white text-xs mt-0.5">« Bande des 6 GHz en France et prospective Wi-Fi 7 sur réseaux fixe-mobile »</div>
+              <p class="text-xs text-slate-400 mt-1">Enjeux de la bande basse <code>5945–6425 MHz</code> autorisée en France, coexistence spectrale et démocratisation sur les accès fibre très haut débit.</p>
             </div>
           </div>
         </div>
 
-        <!-- Lien avec le parcours et la certif -->
+        <!-- Synthèse alternance -->
         <div class="p-4 rounded-xl bg-slate-900/60 border border-emerald-500/30">
           <h4 class="font-bold text-white text-xs mb-1 text-emerald-400 flex items-center gap-1.5">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <span>Corrélation avec ma Certification & Mon Alternance :</span>
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Intérêt Concret pour Mon Parcours SISR &amp; Stelogy :</span>
           </h4>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Cette veille technologique s'inscrit en continuité directe de ma certification officielle <strong>TP-Link Omada Certified Network Administrator (Wireless - OCNA)</strong> obtenue en 2026. Chez Stelogy Vente Indirecte comme lors de mes projets d'infrastructure (ex: réseau de la boulangerie), la maîtrise des concepts Wi-Fi 7 (roaming 802.11k/v/r, MLO, portails captifs et planification spectrale) me permet d'anticiper les futurs renouvellements de bornes d'accès managées (gamme Omada EAP773 / EAP783) et de conseiller efficacement les intégrateurs partenaires.
+            Chez <strong>Stelogy Vente Indirecte</strong>, le déploiement de liens fibre FTTO/FTTH performants et de contrôleurs SDN (TP-Link Omada) s'inscrit directement dans cette transition : comprendre les exigences du Wi-Fi 7 (MLO, bande 6 GHz ARCEP, PoE++ et uplinks 2.5G/10G) permet d'anticiper les goulots d'étranglement et de conseiller efficacement les partenaires lors des renouvellements de bornes et de switchs.
           </p>
-        </div>
-
-      </div>
-    `
-  },
-  2: {
-    title: "Synthèse Veille : Sécurisation VoIP & Prévention Fraude Trunk SIP",
-    content: `
-      <div class="space-y-4 text-xs sm:text-sm text-slate-300">
-        <p class="leading-relaxed">
-          La téléphonie sur IP (VoIP) représente une cible privilégiée pour les cybercriminels à travers la fraude aux télécoms (<em>Toll Fraud</em>), consistant à pirater un autocommutateur IP pour émettre des milliers d'appels vers des numéros surtaxés à l'étranger pendant la nuit ou les week-ends.
-        </p>
-
-        <h4 class="font-bold text-white text-sm text-stelogy-yellow">Articles Analysés Récents :</h4>
-        <div class="space-y-2">
-          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
-            <span class="text-slate-400 text-xs">Bulletin ANSSI / CERT-FR • 2024</span>
-            <div class="font-bold text-white">« Recommandations pour la sécurisation des passerelles et serveurs de téléphonie sur IP »</div>
-            <p class="text-xs text-slate-400 mt-1">Sensibilisation à l'arrêt des mots de passe SIP par défaut, restriction des adresses IP autorisées et fermeture du port UDP 5060 sur Internet.</p>
-          </div>
-          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
-            <span class="text-slate-400 text-xs">IT-Connect • 2024</span>
-            <div class="font-bold text-white">« Vishing et usurpation de numéro (Caller ID Spoofing) : Les mécanismes de protection STIR/SHAKEN »</div>
-            <p class="text-xs text-slate-400 mt-1">Étude des protocoles d'authentification cryptographique des identités d'appelants imposés aux opérateurs télécoms.</p>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
-          <h4 class="font-bold text-white text-xs mb-1">Application concrète au Support Stelogy :</h4>
-          <p class="text-xs text-slate-300">Au quotidien, nous vérifions scrupuleusement les IP sources lors de l'activation des Trunk SIP et nous paramétrons des seuils financiers de blocage automatique pour protéger nos partenaires revendeurs et leurs clients.</p>
         </div>
       </div>
     `

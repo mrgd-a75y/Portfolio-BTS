@@ -564,4 +564,9 @@ body {
   .text-\[10px\] { font-size: 0.72rem !important; }
   .text-\[11px\] { font-size: 0.8rem !important; }
   .text-\[12px\] { font-size: 0.86rem !important; }
+  #projets .container-custom,
+  #stelogy .container-custom,
+  #certifications .container-custom {
+    max-width: 1580px;
+  }
 }
